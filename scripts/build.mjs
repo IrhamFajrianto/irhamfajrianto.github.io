@@ -219,7 +219,7 @@ function renderPage(tpl, t, locales, series) {
  * Sitemap
  * ------------------------------------------------------------------ */
 
-async function writeSitemap(locales, asOf) {
+function sitemapXml(locales, asOf) {
   const en = locales.find((l) => l.lang === 'en') || locales[0];
 
   const alternates = (current) =>
@@ -243,14 +243,15 @@ ${alternates(l)}
     )
     .join('\n');
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;
-  await writeFile(join(ROOT, 'sitemap.xml'), xml);
 }
+
+const robotsTxt = () => `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
 /* ------------------------------------------------------------------ *
  * Main
@@ -295,27 +296,31 @@ async function main() {
   const tpl = await readFile(TEMPLATE, 'utf8');
   const series = await loadSeries();
 
-  let stale = 0;
-  for (const t of locales) {
-    const html = renderPage(tpl, t, locales, series);
-    const out = join(ROOT, t.path, 'index.html');
+  const expected = locales.map((t) => ({
+    file: join(ROOT, t.path, 'index.html'),
+    label: `${t.path || './'}index.html`,
+    html: renderPage(tpl, t, locales, series),
+  }));
+  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml(locales, series.asOf) });
+  expected.push({ file: join(ROOT, 'robots.txt'), label: 'robots.txt', html: robotsTxt() });
 
+  let stale = 0;
+  for (const item of expected) {
     if (check) {
       let current = '';
       try {
-        current = await readFile(out, 'utf8');
+        current = await readFile(item.file, 'utf8');
       } catch {
         current = '';
       }
-      if (current !== html) {
-        console.error(`stale: ${t.path || './'}index.html`);
+      if (current !== item.html) {
+        console.error(`stale: ${item.label}`);
         stale += 1;
       }
       continue;
     }
-
-    await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, html);
+    await mkdir(dirname(item.file), { recursive: true });
+    await writeFile(item.file, item.html);
   }
 
   if (check) {
@@ -336,8 +341,8 @@ async function main() {
     );
   }
 
-  await writeSitemap(locales, series.asOf);
-  await writeFile(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  await writeFile(join(ROOT, 'sitemap.xml'), sitemapXml(locales, series.asOf));
+  await writeFile(join(ROOT, 'robots.txt'), robotsTxt());
 
   console.log(
     `built ${locales.length} pages · ${num(series.total, 0)} BTC (${series.share.toFixed(1)}%) as of ${series.asOf}`,
