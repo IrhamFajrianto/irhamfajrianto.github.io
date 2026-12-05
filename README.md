@@ -73,6 +73,13 @@ They are not fetched in the browser because chainquery.com sends no `Access-Cont
 
 A scheduled GitHub Action runs the build daily and commits if the numbers moved. The source itself updates weekly.
 
+**If the commit step cannot push**, the organisation has capped `GITHUB_TOKEN` at read-only (Settings → Actions → General → Workflow permissions will be greyed out). The run then finishes with a warning instead of failing. Two ways forward:
+
+- add a `DASHBOARD_TOKEN` secret — a fine-grained PAT with `contents: write`; the workflow prefers it when present
+- refresh by hand: `npm run build && git push`
+
+Either way the page stays honest: the dashboard prints its snapshot date and marks itself stale once it is more than three weeks old.
+
 To force a refresh:
 
 ```bash

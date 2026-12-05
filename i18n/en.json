@@ -86,7 +86,8 @@
     "snapshot": "Snapshot",
     "weekly": "week-over-week",
     "of_exposure": "of the exposed total",
-    "source": "Source: ChainQuery quantum-exposure dataset. Figures are an estimate, not a real-time ledger count."
+    "source": "Source: ChainQuery quantum-exposure dataset. Figures are an estimate, not a real-time ledger count.",
+    "stale": "data may be stale"
   },
   "column": {
     "status": "Status",

@@ -2,6 +2,11 @@ name: Refresh exposure dashboard
 
 # The dashboard numbers are baked into the HTML so crawlers see them.
 # chainquery.com sends no CORS header, so this cannot be done in the browser.
+#
+# Committing requires write access. If the organisation caps GITHUB_TOKEN at
+# read-only, the push step degrades to a warning instead of failing the run —
+# add a `DASHBOARD_TOKEN` secret (a fine-grained PAT with contents:write) to
+# make it commit unattended.
 
 on:
   schedule:
@@ -13,6 +18,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -27,17 +36,31 @@ jobs:
       - name: Rebuild pages
         run: node scripts/build.mjs
 
-      - name: Verify build is clean
+      - name: Test
         run: node --test test/*.test.mjs
 
-      - name: Commit if changed
+      - name: Commit if the numbers moved
+        env:
+          TOKEN: ${{ secrets.DASHBOARD_TOKEN || github.token }}
         run: |
           if git diff --quiet; then
             echo "dashboard unchanged"
             exit 0
           fi
+
           git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: refresh quantum exposure dashboard"
-          git push
+          git commit -F - <<'MSG'
+          chore: refresh quantum exposure dashboard
+
+          Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+          MSG
+
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git push origin HEAD:main; then
+            echo "pushed"
+          else
+            echo "::warning::Read-only token: cannot commit the refreshed dashboard."
+            echo "::warning::Add a DASHBOARD_TOKEN secret, or run 'npm run build' locally."
+          fi

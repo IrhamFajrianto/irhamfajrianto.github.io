@@ -696,6 +696,11 @@ label:focus-visible {
   line-height: 1.1;
 }
 
+.stale-note {
+  color: var(--destructive);
+  font-weight: 600;
+}
+
 .headline-sub {
   margin-top: 0.625rem;
   font-family: var(--font-mono);

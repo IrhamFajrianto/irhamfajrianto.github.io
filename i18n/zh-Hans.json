@@ -86,7 +86,8 @@
     "snapshot": "快照",
     "weekly": "周环比",
     "of_exposure": "占暴露总量",
-    "source": "数据来源：ChainQuery 量子暴露数据集。数值为估算值，并非实时账本统计。"
+    "source": "数据来源：ChainQuery 量子暴露数据集。数值为估算值，并非实时账本统计。",
+    "stale": "数据可能已过时"
   },
   "column": {
     "status": "状态",

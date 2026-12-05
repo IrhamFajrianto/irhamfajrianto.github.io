@@ -86,7 +86,8 @@
     "snapshot": "스냅샷",
     "weekly": "전주 대비",
     "of_exposure": "노출 총액 대비",
-    "source": "출처: ChainQuery 양자 노출 데이터셋. 수치는 추정치이며 실시간 원장 집계가 아닙니다."
+    "source": "출처: ChainQuery 양자 노출 데이터셋. 수치는 추정치이며 실시간 원장 집계가 아닙니다.",
+    "stale": "데이터가 오래되었을 수 있습니다"
   },
   "column": {
     "status": "상태",

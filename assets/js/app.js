@@ -431,8 +431,28 @@ async function loadPrices() {
   }
 }
 
+/**
+ * The dashboard is baked, so it can only be as fresh as the last build.
+ * Say so once the snapshot is more than three weeks old rather than letting a
+ * stale figure look current.
+ */
+function markStaleDashboard() {
+  const el = document.querySelector('.headline-sub[data-asof]');
+  if (!el) return;
+  const asOf = Date.parse(el.dataset.asof);
+  if (Number.isNaN(asOf)) return;
+  if ((Date.now() - asOf) / 86400000 < 21) return;
+
+  const note = document.createElement('span');
+  note.className = 'stale-note';
+  note.textContent = ` · ${el.dataset.stale}`;
+  el.appendChild(note);
+}
+
 function initChrome() {
   const root = document.documentElement;
+
+  markStaleDashboard();
 
   $('#theme-toggle')?.addEventListener('click', () => {
     const dark = root.classList.toggle('dark');

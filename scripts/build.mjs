@@ -134,7 +134,7 @@ function dashBlock(s, t) {
       <div class="dash-headline">
         <p class="eyebrow">${esc(t.dash.total_eyebrow)}</p>
         <div class="headline-badge"><span>${num(s.total, 0)} BTC</span></div>
-        <p class="headline-sub">
+        <p class="headline-sub" data-asof="${s.asOf}" data-stale="${esc(t.dash.stale)}">
           <span class="headline-usd" data-btc="${s.total}"></span>${s.share.toFixed(1)}% ${esc(t.dash.pct)}
           · ${esc(t.dash.snapshot)} ${s.asOf}
           · ${esc(t.dash.weekly)} <b>${signed(s.delta)} BTC</b>

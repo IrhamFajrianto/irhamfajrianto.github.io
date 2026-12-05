@@ -86,7 +86,8 @@
     "snapshot": "快照",
     "weekly": "週增減",
     "of_exposure": "佔暴露總額",
-    "source": "資料來源：ChainQuery 量子暴露資料集。數字為估算值，並非即時帳本統計。"
+    "source": "資料來源：ChainQuery 量子暴露資料集。數字為估算值，並非即時帳本統計。",
+    "stale": "資料可能已過時"
   },
   "column": {
     "status": "狀態",

@@ -86,7 +86,8 @@
     "snapshot": "Instantánea",
     "weekly": "variación semanal",
     "of_exposure": "del total expuesto",
-    "source": "Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real."
+    "source": "Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real.",
+    "stale": "los datos pueden estar desactualizados"
   },
   "column": {
     "status": "Estado",
