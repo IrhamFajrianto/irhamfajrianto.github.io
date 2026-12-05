@@ -612,6 +612,31 @@ textarea:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
 .cell-num { font-family: var(--font-mono); white-space: nowrap; }
 .dim { color: var(--muted-foreground); }
 
+/* ---------------- batch summary ---------------- */
+
+.summary {
+  margin-top: 1.5rem;
+  padding: 0.875rem 1rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: calc(var(--radius) + 8px);
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+
+.summary .eyebrow { margin-bottom: 0.5rem; }
+.sum-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sum-chips .status-pill b { font-family: var(--font-mono); font-weight: 700; }
+
+/* ---------------- focus ---------------- */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+label:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
 /* ---------------- dashboard ---------------- */
 
 .dash-section { margin-top: 3.5rem; }

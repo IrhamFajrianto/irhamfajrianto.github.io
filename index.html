@@ -28,6 +28,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BTC Quantum Radar — Is your address exposed to quantum attack?">
 <meta name="twitter:description" content="Check whether a Bitcoin, Ethereum or Solana address has already revealed its public key on-chain, and is therefore exposed to a quantum attacker running Shor's algorithm.">
+<meta property="og:image" content="https://btcqradar.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BTC Quantum Radar — quantum exposure checker">
+<meta name="twitter:image" content="https://btcqradar.github.io/assets/og.png">
 <script>
 (function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("dark");return;}}catch(e){}
 if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
@@ -46,7 +51,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
   </a>
   <div class="head-tools">
     <details class="lang-switch">
-      <summary class="icon-btn" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <summary class="icon-btn" title="Language" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
       <nav class="lang-menu" aria-label="Language">
         <a href="/" hreflang="en" class="is-current" aria-current="page"><span>English</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
         <a href="/zh/" hreflang="zh-Hans"><span>简体中文</span></a>
@@ -57,7 +62,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
         <a href="/es/" hreflang="es"><span>Español</span></a>
       </nav>
     </details>
-    <button class="icon-btn" id="theme-toggle" type="button" title="Theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme" aria-label="Toggle theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
   </div>
 </header>
 
@@ -83,11 +88,13 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
         <span class="gap"></span>
         <label class="btn file-btn">Import CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
         <button class="btn" id="export" type="button">Export CSV</button>
+        <button class="btn" id="share" type="button" hidden>Copy share link</button>
       </div>
       <p class="progress" id="progress" hidden>Querying public nodes…</p>
     </form>
   </section>
 
+  <section class="summary" id="summary" hidden></section>
   <section class="results" id="results" aria-live="polite"></section>
 
   <section class="dash-section" id="dashboard">

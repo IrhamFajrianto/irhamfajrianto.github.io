@@ -303,5 +303,17 @@
     "mempool": "mempool 窗口",
     "not_onchain": "公钥从未公开",
     "no_key": "无私钥"
+  },
+  "age": {
+    "now": "刚刚",
+    "minutes": "{n} 分钟",
+    "hours": "{n} 小时",
+    "days": "{n} 天",
+    "months": "{n} 个月",
+    "years": "{n} 年"
+  },
+  "errors": {
+    "invalid_address": "这不是该链上的合法地址。",
+    "network": "查询失败。公共节点可能正在限流，请稍后重试。"
   }
 }

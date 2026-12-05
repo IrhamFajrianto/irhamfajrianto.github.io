@@ -66,7 +66,7 @@ export async function checkBtc(input) {
   const address = String(input).trim();
   const cls = btcClassify(address);
 
-  if (!cls) return errorResult('btc', 'Bitcoin', address, '不是合法的比特币地址或公钥。');
+  if (!cls) return errorResult('btc', 'Bitcoin', address, 'invalid_address');
 
   if (cls.type === 'testnet') {
     return makeResult({

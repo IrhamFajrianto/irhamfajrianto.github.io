@@ -11,7 +11,6 @@ import { detectChain } from './core/address.js';
 import { RISK } from './core/explain.js';
 import { formatAge } from './core/result.js';
 import { renderNote } from './core/notes.js';
-import { DICT } from './i18n.generated.js';
 import { checkBtc } from './chains/btc.js';
 import { checkEth } from './chains/eth.js';
 import { checkSol } from './chains/sol.js';
@@ -20,7 +19,9 @@ const CHECKERS = { btc: checkBtc, eth: checkEth, sol: checkSol };
 const CHAINS = { btc: 'Bitcoin', eth: 'Ethereum', sol: 'Solana' };
 
 const LANG = document.documentElement.lang || 'en';
-const T = DICT[LANG] || DICT.en;
+
+// One dictionary module per locale, so a page only downloads its own.
+const { DICT: T } = await import(`./lang/${LANG}.js`).catch(() => import('./lang/en.js'));
 
 const PRICE_URL =
   'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd';
@@ -32,6 +33,7 @@ const EXAMPLES = [
 ];
 
 const CONCURRENCY = 4;
+const MAX_SHARE = 60;
 
 const state = { results: [], prices: null, running: false };
 
@@ -51,6 +53,8 @@ const statusOf = (r) => T.status[r.status] || T.status.error;
 const exposedLike = (r) =>
   r.status === RISK.EXPOSED || r.status === RISK.ALWAYS || r.status === RISK.MEMPOOL;
 
+const age = (seconds) => formatAge(seconds, T.age);
+
 function fmtAmount(n, unit) {
   if (n == null || Number.isNaN(n)) return '—';
   if (n === 0) return `0 ${unit}`;
@@ -67,17 +71,14 @@ function fmtUsd(n, unit) {
   return `≈ $${usd.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits })}`;
 }
 
-function chainLabel(r) {
-  return T.labels[r.chain] || CHAINS[r.chain] || T.labels.unknown;
-}
+const chainLabel = (r) => T.labels[r.chain] || CHAINS[r.chain] || T.labels.unknown;
 
-function typeOf(r) {
-  return T.types[r.type] || { name: r.type, full: '', headline: '', why: '', action: '' };
-}
+const typeOf = (r) => T.types[r.type] || { name: r.type, full: '', headline: '', why: '', action: '' };
 
-function noteText(note) {
-  return renderNote(note, LANG);
-}
+const noteText = (note) => renderNote(note, LANG);
+
+/** Engine errors are codes; anything unknown falls back to the generic message. */
+const errorText = (code) => T.errors?.[code] || T.errors?.network || code;
 
 async function pool(items, limit, worker) {
   const out = new Array(items.length);
@@ -148,7 +149,7 @@ async function run(entries) {
         status: RISK.ERROR,
         valueAtRisk: null,
         valueUnit: '',
-        error: T.tool.unrecognized,
+        error: 'invalid_address',
         notes: [],
       };
     }
@@ -156,7 +157,7 @@ async function run(entries) {
       const r = await checker(entry.address);
       r.chain = entry.chain;
       return r;
-    } catch (err) {
+    } catch {
       return {
         chain: entry.chain,
         address: entry.address,
@@ -164,7 +165,7 @@ async function run(entries) {
         status: RISK.ERROR,
         valueAtRisk: null,
         valueUnit: '',
-        error: err?.message || String(err),
+        error: 'network',
         notes: [],
       };
     }
@@ -196,12 +197,39 @@ function render() {
 
   if (!state.results.length) {
     out.innerHTML = '';
+    renderSummary([]);
+    syncHash(null);
     return;
   }
 
   out.className = state.results.length === 1 ? 'results single' : 'results batch';
   out.innerHTML =
     state.results.length === 1 ? cardHtml(state.results[0]) : tableHtml(state.results);
+
+  renderSummary(state.results);
+  syncHash(state.results);
+}
+
+function renderSummary(results) {
+  const el = $('#summary');
+  if (!el) return;
+
+  if (results.length < 2) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+
+  const counts = {};
+  for (const r of results) counts[r.status] = (counts[r.status] || 0) + 1;
+
+  const chips = Object.keys(T.status)
+    .filter((k) => counts[k])
+    .map((k) => `<span class="status-pill pill-${k}">${esc(T.status[k].label)} <b>${counts[k]}</b></span>`)
+    .join('');
+
+  el.hidden = false;
+  el.innerHTML = `<p class="eyebrow">${esc(T.result.shown)} ${results.length} ${esc(T.result.addresses)}</p><div class="sum-chips">${chips}</div>`;
 }
 
 function badges(r) {
@@ -227,12 +255,12 @@ function timeline(r) {
   }
   if (r.revealTime) {
     rows.push(
-      `<div class="tl-row"><span>${esc(T.result.revealed)}</span><b>#${r.revealHeight ?? '—'}</b><i>${new Date(r.revealTime * 1000).toISOString().slice(0, 10)} · ${formatAge(now - r.revealTime)}</i></div>`,
+      `<div class="tl-row"><span>${esc(T.result.revealed)}</span><b>#${r.revealHeight ?? '—'}</b><i>${new Date(r.revealTime * 1000).toISOString().slice(0, 10)} · ${age(now - r.revealTime)}</i></div>`,
     );
   } else if (r.structural) {
-    const age = r.createdTime ? now - r.createdTime : null;
+    const since = r.createdTime ? now - r.createdTime : null;
     rows.push(
-      `<div class="tl-row"><span>${esc(T.result.revealed)}</span><b>${esc(T.result.since_creation)}</b><i>${age ? formatAge(age) : ''}</i></div>`,
+      `<div class="tl-row"><span>${esc(T.result.revealed)}</span><b>${esc(T.result.since_creation)}</b><i>${since ? age(since) : ''}</i></div>`,
     );
   }
 
@@ -241,7 +269,7 @@ function timeline(r) {
 
 function notes(r) {
   const items = (r.notes || []).map(noteText);
-  if (r.error) items.unshift(r.error);
+  if (r.error) items.unshift(errorText(r.error));
   if (!items.length) return '';
   return `<ul class="res-notes">${items.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
 }
@@ -255,7 +283,7 @@ function cardHtml(r) {
 
   return `<article class="result-card">
     <div class="result-head">
-      <span class="status-pill pill-${st.cls || r.status}">${esc(st.label)}</span><span class="status-tone">${esc(st.tone)}</span>
+      <span class="status-pill pill-${r.status}">${esc(st.label)}</span><span class="status-tone">${esc(st.tone)}</span>
       <div class="result-addr">
         <code>${esc(r.address)}</code>
         <button class="copy-btn" type="button" data-copy="${esc(r.address)}">⧉</button>
@@ -284,23 +312,24 @@ function cardHtml(r) {
 }
 
 function tableHtml(results) {
+  const now = Math.floor(Date.now() / 1000);
+
   const rows = results
     .map((r) => {
       const st = statusOf(r);
       const type = typeOf(r);
-      const now = Math.floor(Date.now() / 1000);
-      const age = r.revealTime ? formatAge(now - r.revealTime) : '—';
+      const ageText = r.revealTime ? age(now - r.revealTime) : '—';
       const usd = fmtUsd(r.valueAtRisk, r.valueUnit);
       const value = r.error
-        ? `<span class="dim">${esc(r.error)}</span>`
+        ? `<span class="dim">${esc(errorText(r.error))}</span>`
         : `${fmtAmount(r.valueAtRisk, r.valueUnit)}${usd ? ` <span class="dim">${esc(usd)}</span>` : ''}`;
 
       return `<tr>
-        <td><span class="status-pill pill-${st.cls || r.status}">${esc(st.label)}</span></td>
+        <td><span class="status-pill pill-${r.status}">${esc(st.label)}</span></td>
         <td><code title="${esc(r.address)}">${esc(short(r.address))}</code></td>
         <td>${esc(chainLabel(r))}<span class="dim"> · ${esc(type.name)}</span></td>
         <td class="cell-num">${value}</td>
-        <td class="dim">${esc(age)}</td>
+        <td class="dim">${esc(ageText)}</td>
       </tr>`;
     })
     .join('');
@@ -315,6 +344,22 @@ function tableHtml(results) {
     </tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
+}
+
+/* ------------------------------------------------------------------ *
+ * Share
+ * ------------------------------------------------------------------ */
+
+/** Keeps the URL in sync so a copied address-bar link reproduces the results. */
+function syncHash(results) {
+  const share = $('#share');
+  if (!results || !results.length || results.length > MAX_SHARE) {
+    if (share) share.hidden = true;
+    return;
+  }
+  const payload = encodeURIComponent(results.map((r) => `${r.chain}:${r.address}`).join('\n'));
+  history.replaceState(null, '', `#q=${payload}`);
+  if (share) share.hidden = false;
 }
 
 /* ------------------------------------------------------------------ *
@@ -349,14 +394,22 @@ function exportCsv() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+async function copy(text, btn, done = '✓') {
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = done;
+    setTimeout(() => (btn.textContent = old), 1200);
+  } catch {
+    /* clipboard unavailable */
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * Init
  * ------------------------------------------------------------------ */
 
-/**
- * The dashboard is baked at build time without a USD figure, so the build stays
- * deterministic. Fill it in once the price lands.
- */
+/** The dashboard is baked without a USD figure so the build stays deterministic. */
 function fillHeadlineUsd() {
   const el = document.querySelector('.headline-usd');
   if (!el || !state.prices?.BTC) return;
@@ -399,6 +452,11 @@ function initChrome() {
       if (e.key === 'Escape') switcher.open = false;
     });
   }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.copy-btn');
+    if (btn) copy(btn.dataset.copy, btn);
+  });
 }
 
 function init() {
@@ -433,11 +491,16 @@ function init() {
   $('#clear')?.addEventListener('click', () => {
     input.value = '';
     state.results = [];
+    history.replaceState(null, '', location.pathname);
     render();
     input.focus();
   });
 
   $('#export')?.addEventListener('click', exportCsv);
+
+  $('#share')?.addEventListener('click', (e) => {
+    copy(`${location.origin}${location.pathname}${location.hash}`, e.currentTarget);
+  });
 
   $('#file')?.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
@@ -449,16 +512,6 @@ function init() {
       .map((l) => l.split(',')[0]?.replace(/^"|"$/g, '').trim())
       .filter(Boolean);
     input.value = rows.join('\n');
-  });
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.copy-btn');
-    if (!btn) return;
-    navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
-      const old = btn.textContent;
-      btn.textContent = '✓';
-      setTimeout(() => (btn.textContent = old), 1200);
-    });
   });
 
   // Deep link: #q=btc:addr%0Aeth:addr — also what a shared result URL carries.

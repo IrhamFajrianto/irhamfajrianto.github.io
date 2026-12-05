@@ -303,5 +303,17 @@
     "mempool": "Mempool window",
     "not_onchain": "Key never published",
     "no_key": "No private key"
+  },
+  "age": {
+    "now": "just now",
+    "minutes": "{n}m",
+    "hours": "{n}h",
+    "days": "{n}d",
+    "months": "{n}mo",
+    "years": "{n}y"
+  },
+  "errors": {
+    "invalid_address": "That is not a valid address for this chain.",
+    "network": "The lookup failed. The public node may be rate limiting — try again in a moment."
   }
 }

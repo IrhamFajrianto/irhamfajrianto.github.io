@@ -303,5 +303,17 @@
     "mempool": "mempool 구간",
     "not_onchain": "키가 공개된 적 없음",
     "no_key": "개인키 없음"
+  },
+  "age": {
+    "now": "방금",
+    "minutes": "{n}분",
+    "hours": "{n}시간",
+    "days": "{n}일",
+    "months": "{n}개월",
+    "years": "{n}년"
+  },
+  "errors": {
+    "invalid_address": "이 체인의 유효한 주소가 아닙니다.",
+    "network": "조회에 실패했습니다. 공개 노드가 속도를 제한하고 있을 수 있으니 잠시 후 다시 시도하세요."
   }
 }

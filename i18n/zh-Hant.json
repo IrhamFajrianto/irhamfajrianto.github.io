@@ -303,5 +303,17 @@
     "mempool": "mempool 視窗",
     "not_onchain": "公鑰從未公開",
     "no_key": "沒有私鑰"
+  },
+  "age": {
+    "now": "剛剛",
+    "minutes": "{n} 分鐘",
+    "hours": "{n} 小時",
+    "days": "{n} 天",
+    "months": "{n} 個月",
+    "years": "{n} 年"
+  },
+  "errors": {
+    "invalid_address": "這不是該鏈上的合法地址。",
+    "network": "查詢失敗。公共節點可能正在限流，請稍後重試。"
   }
 }

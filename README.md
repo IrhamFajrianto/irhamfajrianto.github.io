@@ -59,6 +59,10 @@ Strings live in `i18n/*.json`. The build fails if any locale is missing a key or
 
 Runtime-only strings (the notes produced by the check engine) live in `assets/js/core/notes.js` and are keyed by a `code` the engine returns — the engine never emits prose.
 
+The build also emits `assets/js/lang/<locale>.js`, one client dictionary per locale, and `app.js` imports only its own. That keeps the payload at 9–16 KB per page instead of shipping all seven.
+
+`age` and `errors` live in the same JSON, so a verdict reads "3.7y" in English and "3.7 年" in Chinese, and engine failures surface as localized messages rather than raw error strings.
+
 ---
 
 ## The dashboard
@@ -128,16 +132,19 @@ template.html                 page skeleton, one {{placeholder}} per string
 i18n/*.json                   seven locales
 scripts/build.mjs             template + locales -> static pages + dashboard
 .github/workflows/            daily dashboard refresh
+sitemap.xml                   generated, with hreflang alternates
+robots.txt                    generated
 index.html, ja/, zh/, ...     generated — do not edit by hand
 
-assets/style.css              brutalist design system
+assets/style.css              design system
+assets/og.png                 1200x630 social card
 assets/js/
   app.js                      form handling + result rendering
-  i18n.generated.js           generated client dictionary
+  lang/<locale>.js            generated client dictionary, one per locale
   core/address.js             bech32, bech32m, base58check, Ed25519 on-curve
   core/explain.js             risk-state vocabulary
   core/notes.js               runtime note strings, seven languages
-  core/result.js              shared result shape
+  core/result.js              shared result shape + localized age formatting
   chains/btc.js               Bitcoin verdict
   chains/eth.js               Ethereum verdict
   chains/sol.js               Solana verdict
@@ -148,6 +155,13 @@ bin/check.mjs                 CLI
 test/decode.test.mjs          decoder tests against real Ed25519 keys
 test/engine.test.mjs          engine tests with a stubbed fetch
 ```
+
+### SEO
+
+- Every page is static HTML; only check results are rendered at runtime.
+- Reciprocal `hreflang` on all seven pages plus `x-default`, mirrored in `sitemap.xml`.
+- `WebApplication` JSON-LD, Open Graph and Twitter card, with a generated `assets/og.png`.
+- The dashboard figures are baked, so crawlers index real numbers.
 
 ### Adding a chain
 

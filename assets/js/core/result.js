@@ -51,14 +51,33 @@ export function errorResult(chain, chainLabel, address, message, type = 'unknown
   return makeResult({ chain, chainLabel, address, type, status: RISK.ERROR, error: message });
 }
 
-/** Seconds -> "3.2 年" / "17 天" / "刚刚". */
-export function formatAge(seconds) {
-  if (seconds == null || Number.isNaN(seconds)) return '—';
-  if (seconds < 0) return '—';
+const EN_AGE = {
+  now: 'just now',
+  minutes: '{n}m',
+  hours: '{n}h',
+  days: '{n}d',
+  months: '{n}mo',
+  years: '{n}y',
+};
+
+/**
+ * Seconds -> a compact age, using the caller's unit templates.
+ * Templates come from the locale (`age` key) so the same function reads
+ * "3.7y" in English and "3.7 年" in Chinese.
+ */
+export function formatAge(seconds, age = EN_AGE) {
+  if (seconds == null || Number.isNaN(seconds) || seconds < 0) return '\u2014';
+  const fill = (tpl, n) => tpl.replace('{n}', String(n));
+
+  if (seconds < 3600) {
+    const m = Math.max(1, Math.round(seconds / 60));
+    return m <= 1 ? age.now : fill(age.minutes, m);
+  }
   const day = 86400;
-  if (seconds < 3600) return `${Math.max(1, Math.round(seconds / 60))} 分钟`;
-  if (seconds < day) return `${Math.round(seconds / 3600)} 小时`;
-  if (seconds < day * 60) return `${Math.round(seconds / day)} 天`;
-  if (seconds < day * 365) return `${(seconds / (day * 30.44)).toFixed(1)} 个月`;
-  return `${(seconds / (day * 365.25)).toFixed(seconds / (day * 365.25) > 10 ? 0 : 1)} 年`;
+  if (seconds < day) return fill(age.hours, Math.round(seconds / 3600));
+  if (seconds < day * 60) return fill(age.days, Math.round(seconds / day));
+  if (seconds < day * 365) return fill(age.months, (seconds / (day * 30.44)).toFixed(1));
+
+  const y = seconds / (day * 365.25);
+  return fill(age.years, y > 10 ? Math.round(y) : y.toFixed(1));
 }

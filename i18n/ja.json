@@ -303,5 +303,17 @@
     "mempool": "mempool滞留",
     "not_onchain": "鍵は未公開",
     "no_key": "秘密鍵なし"
+  },
+  "age": {
+    "now": "たった今",
+    "minutes": "{n}分",
+    "hours": "{n}時間",
+    "days": "{n}日",
+    "months": "{n}か月",
+    "years": "{n}年"
+  },
+  "errors": {
+    "invalid_address": "このチェーンの有効なアドレスではありません。",
+    "network": "照会に失敗しました。公開ノードがレート制限中かもしれません。少し待って再試行してください。"
   }
 }

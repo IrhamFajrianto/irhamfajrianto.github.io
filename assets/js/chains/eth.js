@@ -28,7 +28,7 @@ export async function checkEth(input) {
   const address = String(input).trim().toLowerCase();
 
   if (!isEthAddress(address)) {
-    return errorResult('eth', 'Ethereum', address, '不是合法的以太坊地址。');
+    return errorResult('eth', 'Ethereum', address, 'invalid_address');
   }
 
   const [code, noncePendingHex, nonceLatestHex, balanceHex] = await Promise.all([

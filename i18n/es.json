@@ -303,5 +303,17 @@
     "mempool": "Ventana de mempool",
     "not_onchain": "Clave nunca publicada",
     "no_key": "Sin clave privada"
+  },
+  "age": {
+    "now": "hace un momento",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "days": "{n} d",
+    "months": "{n} mes",
+    "years": "{n} a"
+  },
+  "errors": {
+    "invalid_address": "No es una dirección válida para esta cadena.",
+    "network": "La consulta falló. El nodo público puede estar limitando peticiones; inténtalo de nuevo en un momento."
   }
 }

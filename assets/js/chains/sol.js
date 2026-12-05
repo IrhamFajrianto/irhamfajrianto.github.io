@@ -19,7 +19,7 @@ export async function checkSol(input) {
   const bytes = solDecode(address);
 
   if (!bytes) {
-    return errorResult('sol', 'Solana', address, '不是合法的 Solana 地址（应为 32 字节 base58 公钥）。');
+    return errorResult('sol', 'Solana', address, 'invalid_address');
   }
 
   const onCurve = solIsOnCurve(bytes);
