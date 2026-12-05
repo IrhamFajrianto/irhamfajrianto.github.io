@@ -176,9 +176,9 @@ export const DICT = {
     "clear": "Clear",
     "import": "Import CSV",
     "export": "Export CSV",
-    "share": "Copy share link",
     "progress": "Querying public nodes…",
-    "unrecognized": "Unrecognised address: not a valid Bitcoin, Ethereum or Solana address."
+    "unrecognized": "Unrecognised address: not a valid Bitcoin, Ethereum or Solana address.",
+    "too_many": "You can check up to {n} addresses at a time."
   },
   "age": {
     "now": "just now",

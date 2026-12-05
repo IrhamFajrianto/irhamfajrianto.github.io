@@ -176,9 +176,9 @@ export const DICT = {
     "clear": "지우기",
     "import": "CSV 가져오기",
     "export": "CSV 내보내기",
-    "share": "공유 링크 복사",
     "progress": "퍼블릭 노드에 조회하는 중…",
-    "unrecognized": "인식할 수 없는 주소입니다. 유효한 비트코인, 이더리움, 솔라나 주소가 아닙니다."
+    "unrecognized": "인식할 수 없는 주소입니다. 유효한 비트코인, 이더리움, 솔라나 주소가 아닙니다.",
+    "too_many": "한 번에 최대 {n}개 주소까지 확인할 수 있습니다."
   },
   "age": {
     "now": "방금",

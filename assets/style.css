@@ -203,6 +203,7 @@ main.page { padding-bottom: 5rem; }
   box-shadow: 3px 3px 0 0 var(--ink);
   cursor: pointer;
   list-style: none;
+  text-decoration: none;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
@@ -372,6 +373,17 @@ textarea:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
 }
 
 .file-btn { cursor: pointer; }
+
+.form-error {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--border);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
 
 .progress {
   margin-top: 1rem;
@@ -627,6 +639,23 @@ textarea:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
 .sum-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .sum-chips .status-pill b { font-family: var(--font-mono); font-weight: 700; }
 
+.sum-chip {
+  appearance: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.sum-chip:hover { filter: brightness(0.97); }
+
+.sum-chip.is-on {
+  box-shadow: 3px 3px 0 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.sum-chip:active { transform: translate(1px, 1px); box-shadow: none; }
+
+.sum-chip .x { margin-left: 0.2rem; font-size: 0.95em; opacity: 0.85; }
+
 /* ---------------- focus ---------------- */
 
 a:focus-visible,
@@ -699,6 +728,57 @@ label:focus-visible {
 .stale-note {
   color: var(--destructive);
   font-weight: 600;
+}
+
+.headline-row {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.share-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+/* conic-gradient so the share of supply is visible without any JS */
+.donut {
+  width: 118px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2.5px solid var(--border);
+  background: conic-gradient(var(--destructive) calc(var(--pct) * 1%), var(--muted) 0);
+  display: grid;
+  place-items: center;
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.donut-label {
+  display: grid;
+  place-items: center;
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--card);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.share-figure figcaption {
+  max-width: 8.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
 .headline-sub {

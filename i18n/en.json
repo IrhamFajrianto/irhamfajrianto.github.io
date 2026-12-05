@@ -16,7 +16,7 @@
     "source": "Source"
   },
   "hero": {
-    "note": "Every check runs in your browser. Addresses are not logged.",
+    "note": "Every check runs in your browser. Your data is never shared, and the code is open source.",
     "tagline": "Check whether your address is exposed to quantum risk."
   },
   "tool": {
@@ -28,9 +28,9 @@
     "clear": "Clear",
     "import": "Import CSV",
     "export": "Export CSV",
-    "share": "Copy share link",
     "progress": "Querying public nodes…",
-    "unrecognized": "Unrecognised address: not a valid Bitcoin, Ethereum or Solana address."
+    "unrecognized": "Unrecognised address: not a valid Bitcoin, Ethereum or Solana address.",
+    "too_many": "You can check up to {n} addresses at a time."
   },
   "status": {
     "safe": {

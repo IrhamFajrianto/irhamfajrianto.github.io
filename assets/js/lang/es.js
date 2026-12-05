@@ -176,9 +176,9 @@ export const DICT = {
     "clear": "Limpiar",
     "import": "Importar CSV",
     "export": "Exportar CSV",
-    "share": "Copiar enlace para compartir",
     "progress": "Consultando nodos públicos…",
-    "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum ni Solana."
+    "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum ni Solana.",
+    "too_many": "Puedes comprobar hasta {n} direcciones a la vez."
   },
   "age": {
     "now": "hace un momento",

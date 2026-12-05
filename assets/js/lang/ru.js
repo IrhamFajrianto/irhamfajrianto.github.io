@@ -176,9 +176,9 @@ export const DICT = {
     "clear": "Очистить",
     "import": "Импорт CSV",
     "export": "Экспорт CSV",
-    "share": "Скопировать ссылку",
     "progress": "Запрос к публичным нодам…",
-    "unrecognized": "Адрес не распознан: это не корректный адрес Bitcoin, Ethereum или Solana."
+    "unrecognized": "Адрес не распознан: это не корректный адрес Bitcoin, Ethereum или Solana.",
+    "too_many": "За один раз можно проверить не более {n} адресов."
   },
   "age": {
     "now": "только что",

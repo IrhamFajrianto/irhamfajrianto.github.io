@@ -16,7 +16,7 @@
     "source": "Código fuente"
   },
   "hero": {
-    "note": "Cada comprobación se ejecuta en tu navegador. No se registran las direcciones.",
+    "note": "Todas las comprobaciones se ejecutan en tu navegador. Tus datos no se comparten y el código es abierto.",
     "tagline": "Comprueba si tu dirección está expuesta al riesgo de la computación cuántica."
   },
   "tool": {
@@ -28,9 +28,9 @@
     "clear": "Limpiar",
     "import": "Importar CSV",
     "export": "Exportar CSV",
-    "share": "Copiar enlace para compartir",
     "progress": "Consultando nodos públicos…",
-    "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum ni Solana."
+    "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum ni Solana.",
+    "too_many": "Puedes comprobar hasta {n} direcciones a la vez."
   },
   "status": {
     "safe": {

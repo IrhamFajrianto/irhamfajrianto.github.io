@@ -33,9 +33,11 @@ const EXAMPLES = [
 ];
 
 const CONCURRENCY = 4;
-const MAX_SHARE = 60;
 
-const state = { results: [], prices: null, running: false };
+/** Anything beyond this is slow enough to feel broken, so we refuse it up front. */
+const MAX_ADDRESSES = 49;
+
+const state = { results: [], prices: null, running: false, filter: new Set() };
 
 /* ------------------------------------------------------------------ *
  * Helpers
@@ -137,6 +139,7 @@ function parseInput(text) {
 async function run(entries) {
   if (state.running) return;
   state.running = true;
+  state.filter.clear();
   setBusy(true);
 
   const results = await pool(entries, CONCURRENCY, async (entry) => {
@@ -177,6 +180,19 @@ async function run(entries) {
   render();
 }
 
+/** Inline message under the form (capacity errors, etc.). */
+function showError(message) {
+  const el = $('#form-error');
+  if (!el) return;
+  if (!message) {
+    el.hidden = true;
+    el.textContent = '';
+    return;
+  }
+  el.hidden = false;
+  el.textContent = message;
+}
+
 function setBusy(busy) {
   const btn = $('#check-btn');
   if (btn) {
@@ -198,16 +214,19 @@ function render() {
   if (!state.results.length) {
     out.innerHTML = '';
     renderSummary([]);
-    syncHash(null);
     return;
   }
 
-  out.className = state.results.length === 1 ? 'results single' : 'results batch';
-  out.innerHTML =
-    state.results.length === 1 ? cardHtml(state.results[0]) : tableHtml(state.results);
+  const single = state.results.length === 1;
+  const visible =
+    single || state.filter.size === 0
+      ? state.results
+      : state.results.filter((r) => state.filter.has(r.status));
+
+  out.className = single ? 'results single' : 'results batch';
+  out.innerHTML = single ? cardHtml(state.results[0]) : tableHtml(visible);
 
   renderSummary(state.results);
-  syncHash(state.results);
 }
 
 function renderSummary(results) {
@@ -225,7 +244,10 @@ function renderSummary(results) {
 
   const chips = Object.keys(T.status)
     .filter((k) => counts[k])
-    .map((k) => `<span class="status-pill pill-${k}">${esc(T.status[k].label)} <b>${counts[k]}</b></span>`)
+    .map((k) => {
+      const on = state.filter.has(k);
+      return `<button type="button" class="status-pill pill-${k} sum-chip${on ? ' is-on' : ''}" data-status="${k}" aria-pressed="${on}">${esc(T.status[k].label)} <b>${counts[k]}</b>${on ? '<span class="x" aria-hidden="true">&times;</span>' : ''}</button>`;
+    })
     .join('');
 
   el.hidden = false;
@@ -350,18 +372,6 @@ function tableHtml(results) {
  * Share
  * ------------------------------------------------------------------ */
 
-/** Keeps the URL in sync so a copied address-bar link reproduces the results. */
-function syncHash(results) {
-  const share = $('#share');
-  if (!results || !results.length || results.length > MAX_SHARE) {
-    if (share) share.hidden = true;
-    return;
-  }
-  const payload = encodeURIComponent(results.map((r) => `${r.chain}:${r.address}`).join('\n'));
-  history.replaceState(null, '', `#q=${payload}`);
-  if (share) share.hidden = false;
-}
-
 /* ------------------------------------------------------------------ *
  * CSV export
  * ------------------------------------------------------------------ */
@@ -477,6 +487,16 @@ function initChrome() {
     const btn = e.target.closest('.copy-btn');
     if (btn) copy(btn.dataset.copy, btn);
   });
+
+  // Status chips double as filters; clicking an active chip clears it.
+  $('#summary')?.addEventListener('click', (e) => {
+    const chip = e.target.closest('.sum-chip');
+    if (!chip) return;
+    const key = chip.dataset.status;
+    if (state.filter.has(key)) state.filter.delete(key);
+    else state.filter.add(key);
+    render();
+  });
 }
 
 function init() {
@@ -493,9 +513,15 @@ function init() {
     e.preventDefault();
     const entries = parseInput(input.value);
     if (!entries.length) {
+      showError(null);
       input.focus();
       return;
     }
+    if (entries.length > MAX_ADDRESSES) {
+      showError(T.tool.too_many.replace('{n}', String(MAX_ADDRESSES)));
+      return;
+    }
+    showError(null);
     run(entries);
   });
 
@@ -511,16 +537,13 @@ function init() {
   $('#clear')?.addEventListener('click', () => {
     input.value = '';
     state.results = [];
-    history.replaceState(null, '', location.pathname);
+    state.filter.clear();
+    showError(null);
     render();
     input.focus();
   });
 
   $('#export')?.addEventListener('click', exportCsv);
-
-  $('#share')?.addEventListener('click', (e) => {
-    copy(`${location.origin}${location.pathname}${location.hash}`, e.currentTarget);
-  });
 
   $('#file')?.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
@@ -533,14 +556,6 @@ function init() {
       .filter(Boolean);
     input.value = rows.join('\n');
   });
-
-  // Deep link: #q=btc:addr%0Aeth:addr — also what a shared result URL carries.
-  const deep = new URLSearchParams(location.hash.slice(1)).get('q');
-  if (deep) {
-    input.value = deep;
-    const entries = parseInput(deep);
-    if (entries.length) run(entries);
-  }
 
   loadPrices();
 }

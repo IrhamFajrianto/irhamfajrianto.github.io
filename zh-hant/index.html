@@ -35,7 +35,11 @@
 <meta property="og:image:alt" content="BTC Quantum Radar — quantum exposure checker">
 <meta name="twitter:image" content="https://btcqradar.github.io/assets/og.png">
 <script>
-(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("dark");return;}}catch(e){}
+/* Apply the saved theme before first paint. An explicit "light" must win over
+   a dark OS preference — otherwise choosing light at night reverts on reload. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
 if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
 </script>
 <link rel="stylesheet" href="../assets/style.css">
@@ -48,9 +52,10 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
 <header class="site-head">
   <a class="brand" href="../">
     <img class="brand-logo" src="../assets/logo.svg" alt="" width="48" height="48">
-    <span class="brand-name">BTC 量子風險檢查</span>
+    <span class="brand-name">BTC Quantum Radar</span>
   </a>
   <div class="head-tools">
+    <a class="icon-btn" href="https://github.com/btcqradar/btcqradar.github.io" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
     <details class="lang-switch">
       <summary class="icon-btn" title="Language" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
       <nav class="lang-menu" aria-label="Language">
@@ -72,12 +77,12 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
   <section class="hero">
     <h1 class="hero-title">BTC 量子風險檢查</h1>
     <p class="hero-tagline">檢查您的地址是否暴露於量子運算的風險之下。</p>
-    <p class="hero-note">所有檢查都在你的瀏覽器中執行，地址不會被記錄。</p>
+    <p class="hero-note">所有檢查都只在你的瀏覽器裡執行，資料不會外流，程式碼已經開源。</p>
   </section>
 
   <section class="brut dotted rounded-3xl bg-card tool" id="check">
     <p class="eyebrow">地址檢查</p>
-    <form id="form" autocomplete="off">
+    <form id="form" method="post" autocomplete="off">
       <label class="hint" for="input">每行一個地址，或以逗號分隔</label>
       <textarea id="input" rows="4" spellcheck="false" placeholder="bc1q...
 0x...
@@ -89,9 +94,9 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
         <span class="gap"></span>
         <label class="btn file-btn">匯入 CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
         <button class="btn" id="export" type="button">匯出 CSV</button>
-        <button class="btn" id="share" type="button" hidden>複製分享連結</button>
       </div>
       <p class="progress" id="progress" hidden>正在查詢公開節點…</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
   </section>
 
@@ -104,10 +109,17 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
 <div class="dash">
       <div class="dash-headline">
         <p class="eyebrow">處於風險的 BTC</p>
-        <div class="headline-badge"><span>7,223,596 BTC</span></div>
+        <div class="headline-row">
+          <div class="headline-badge"><span>7,223,596 BTC</span></div>
+          <figure class="share-figure">
+            <div class="donut" style="--pct:35.9" role="img" aria-label="35.9% 佔流通供給量">
+              <span class="donut-label">35.9%</span>
+            </div>
+            <figcaption>佔流通供給量</figcaption>
+          </figure>
+        </div>
         <p class="headline-sub" data-asof="2026-11-29" data-stale="資料可能已過時">
-          <span class="headline-usd" data-btc="7223596.085123"></span>35.9% 佔流通供給量
-          · 快照 2026-11-29
+          <span class="headline-usd" data-btc="7223596.085123"></span>快照 2026-11-29
           · 週增減 <b>+28,367 BTC</b>
         </p>
       </div>
