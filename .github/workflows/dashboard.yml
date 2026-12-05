@@ -1,0 +1,43 @@
+name: Refresh exposure dashboard
+
+# The dashboard numbers are baked into the HTML so crawlers see them.
+# chainquery.com sends no CORS header, so this cannot be done in the browser.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # daily; the source updates weekly on Sundays
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['template.html', 'i18n/**', 'scripts/build.mjs']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rebuild pages
+        run: node scripts/build.mjs
+
+      - name: Verify build is clean
+        run: node --test test/*.test.mjs
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "dashboard unchanged"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: refresh quantum exposure dashboard"
+          git push

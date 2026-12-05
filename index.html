@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Quantum Radar — Is your address exposed to quantum attack?</title>
+<meta name="description" content="Check whether a Bitcoin, Ethereum or Solana address has already revealed its public key on-chain, and is therefore exposed to a quantum attacker running Shor's algorithm.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="canonical" href="https://btcqradar.github.io/">
+<link rel="alternate" hreflang="en" href="https://btcqradar.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcqradar.github.io/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcqradar.github.io/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://btcqradar.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://btcqradar.github.io/ko/">
+<link rel="alternate" hreflang="ru" href="https://btcqradar.github.io/ru/">
+<link rel="alternate" hreflang="es" href="https://btcqradar.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://btcqradar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="BTC Quantum Radar — Is your address exposed to quantum attack?">
+<meta property="og:description" content="Check whether a Bitcoin, Ethereum or Solana address has already revealed its public key on-chain, and is therefore exposed to a quantum attacker running Shor's algorithm.">
+<meta property="og:url" content="https://btcqradar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTC Quantum Radar — Is your address exposed to quantum attack?">
+<meta name="twitter:description" content="Check whether a Bitcoin, Ethereum or Solana address has already revealed its public key on-chain, and is therefore exposed to a quantum attacker running Shor's algorithm.">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("dark");return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BTC Quantum Radar","applicationCategory":"SecurityApplication","operatingSystem":"Web","inLanguage":"en","description":"Check whether a Bitcoin, Ethereum or Solana address has already revealed its public key on-chain, and is therefore exposed to a quantum attacker running Shor's algorithm.","url":"https://btcqradar.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="">
+    <img class="brand-logo" src="assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC Quantum Radar</span>
+  </a>
+  <div class="head-tools">
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/" hreflang="en" class="is-current" aria-current="page"><span>English</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+        <a href="/zh/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/" hreflang="zh-Hant"><span>繁體中文</span></a>
+        <a href="/ja/" hreflang="ja"><span>日本語</span></a>
+        <a href="/ko/" hreflang="ko"><span>한국어</span></a>
+        <a href="/ru/" hreflang="ru"><span>Русский</span></a>
+        <a href="/es/" hreflang="es"><span>Español</span></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">BTC Quantum Radar</h1>
+    <p class="hero-tagline">Check whether your address is exposed to quantum risk.</p>
+    <p class="hero-note">Every check runs in your browser. Addresses are not logged.</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <p class="eyebrow">Address check</p>
+    <form id="form" autocomplete="off">
+      <label class="hint" for="input">One address per line, or separate with commas</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="bc1q...
+0x...
+9WzDX..."></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">Check exposure</button>
+        <button class="btn" id="example" type="button">Load examples</button>
+        <button class="btn" id="clear" type="button">Clear</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">Import CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">Export CSV</button>
+      </div>
+      <p class="progress" id="progress" hidden>Querying public nodes…</p>
+    </form>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">Bitcoin quantum exposure</h2>
+    <p class="section-sub">How much BTC sits on addresses whose public key has already been published on-chain.</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">BTC at risk</p>
+        <div class="headline-badge"><span>7,223,596 BTC</span></div>
+        <p class="headline-sub">
+          <span class="headline-usd" data-btc="7223596.085123"></span>35.9% of circulating supply
+          · Snapshot 2026-11-29
+          · week-over-week <b>+28,367 BTC</b>
+        </p>
+      </div>
+
+      <div class="composition">
+        <p class="eyebrow">Composition by script type</p>
+        <div class="bar" role="img" aria-label="Composition by script type"><span style="width:23.738%;background:#d97706" title="P2PK"></span><span style="width:2.991%;background:#92400e" title="P2TR"></span><span style="width:16.045%;background:#7c3aed" title="P2PKH"></span><span style="width:15.891%;background:#0284c7" title="P2SH"></span><span style="width:30.310%;background:#16a34a" title="P2WPKH"></span><span style="width:11.025%;background:#dc2626" title="P2WSH"></span></div>
+        <ul class="legend"><li><span class="swatch" style="background:#d97706"></span><span class="legend-name">P2PK</span><span class="legend-value">1,714,726 BTC</span></li><li><span class="swatch" style="background:#92400e"></span><span class="legend-name">P2TR</span><span class="legend-value">216,089 BTC</span></li><li><span class="swatch" style="background:#7c3aed"></span><span class="legend-name">P2PKH</span><span class="legend-value">1,158,993 BTC</span></li><li><span class="swatch" style="background:#0284c7"></span><span class="legend-name">P2SH</span><span class="legend-value">1,147,926 BTC</span></li><li><span class="swatch" style="background:#16a34a"></span><span class="legend-name">P2WPKH</span><span class="legend-value">2,189,449 BTC</span></li><li><span class="swatch" style="background:#dc2626"></span><span class="legend-name">P2WSH</span><span class="legend-value">796,412 BTC</span></li>
+          <li><span class="swatch swatch-safe"></span><span class="legend-name">Not exposed</span><span class="legend-value">12,897,674 BTC</span></li>
+        </ul>
+      </div>
+
+      <div class="stats"><div class="stat"><p class="eyebrow">P2WPKH</p><p class="stat-value">2,189,449</p><p class="stat-sub">30.3% of the exposed total</p></div><div class="stat"><p class="eyebrow">P2PK</p><p class="stat-value">1,714,726</p><p class="stat-sub">23.7% of the exposed total</p></div><div class="stat"><p class="eyebrow">P2PKH</p><p class="stat-value">1,158,993</p><p class="stat-sub">16.0% of the exposed total</p></div><div class="stat"><p class="eyebrow">P2SH</p><p class="stat-value">1,147,926</p><p class="stat-sub">15.9% of the exposed total</p></div><div class="stat"><p class="eyebrow">P2WSH</p><p class="stat-value">796,412</p><p class="stat-sub">11.0% of the exposed total</p></div><div class="stat"><p class="eyebrow">P2TR</p><p class="stat-value">216,089</p><p class="stat-sub">3.0% of the exposed total</p></div></div>
+      <p class="fine">Source: ChainQuery quantum-exposure dataset. Figures are an estimate, not a real-time ledger count.</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">Three ways a key becomes public</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>On-chain</h3>
+        <p>The public key is written to the blockchain forever. P2PK, P2MS and P2TR look like this from creation; hashed address types get there on their first spend, when the key lands in the scriptSig or the witness.</p>
+        <p class="fine">This is the harvest-now, decrypt-later case: collect today, solve when the hardware arrives.</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>In the mempool</h3>
+        <p>Spending a UTXO requires broadcasting the key. An attacker has to derive the private key before the transaction is mined — roughly one block, about ten minutes.</p>
+        <p class="fine">Once confirmed, and assuming the address is not reused, that key no longer guards any unspent coins.</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>Off-chain</h3>
+        <p>Signing a message with the private key and publishing the signature — personal_sign, EIP-712, a shared PSBT — exposes the key exactly as a spend would.</p>
+        <p class="fine">This checker cannot detect it, so any 'not exposed' result is a lower bound.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">How the verdict is computed</h2>
+    <p class="section-sub">An address is quantum-vulnerable for exactly one reason: its public key has become public. Amount, age and address novelty do not matter. So every check answers one question — where is the public key right now.</p>
+
+    <h3 class="sub-title">Risk by address type</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Key becomes public</th>
+            <th>Verdict criterion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">Pay-to-Public-Key</span></th><td>When the output is created</td><td>Key is literal in the ScriptPubKey</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">Pay-to-Multi-Sig (bare)</span></th><td>When the output is created</td><td>All N keys are literal</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR</span><span class="t-full">Pay-to-Taproot</span></th><td>When the address is created</td><td>Address is the x-only key</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH</span><span class="t-full">Pay-to-Public-Key-Hash</span></th><td>After the first spend</td><td>Key lands in scriptSig</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH</span><span class="t-full">Pay-to-Witness-Public-Key-Hash</span></th><td>After the first spend</td><td>Key lands in the witness</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH</span><span class="t-full">Pay-to-Script-Hash</span></th><td>When the script is revealed</td><td>Redeem script contains a key</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">Pay-to-Witness-Script-Hash</span></th><td>When the script is revealed</td><td>Witness script contains a key</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">Externally Owned Account</span></th><td>After the first outgoing tx</td><td>Address is keccak256(key)[12:]</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">Contract</span><span class="t-full">Smart Contract Account</span></th><td>Not applicable</td><td>No private key exists</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">Solana account</span><span class="t-full">Ed25519 keypair account</span></th><td>When the account is created</td><td>Address is the Ed25519 key</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">Program Derived Address</span></th><td>Not applicable</td><td>Off-curve, no key exists</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Data sources and limits</h3>
+    <ul class="bullets">
+      <li><b>Bitcoin</b> — address decoding runs locally (bech32, bech32m, base58check). Balances and spend history come from mempool.space via Esplora; a positive spent output count means the key is on-chain.</li>
+      <li><b>Ethereum</b> — public JSON-RPC. A nonce above zero means the account has signed, so the key is recoverable. eth_getCode separates EOAs, EIP-7702 delegations and contracts.</li>
+      <li><b>Solana</b> — Ed25519 point decompression runs locally to test whether the address is on the curve; balances and SPL holdings come from public JSON-RPC.</li>
+      <li><b>Limits</b> — this is a lower bound. Off-chain signature leaks cannot be seen. History walks are capped at 250 transactions, so older addresses report their first reveal as a lower bound. Mempool state depends on the node's real-time view.</li>
+    </ul>
+
+    <h3 class="sub-title">What you can do</h3>
+    <ul class="bullets">
+      <li>Keep wallet software up to date.</li>
+      <li>Use P2WPKH for single-sig and P2WSH for multisig. Avoid holding long-term funds in Taproot.</li>
+      <li>Never reuse an address or a script hash — it is the only protection that actually works today.</li>
+      <li>Do not sign messages with a private key that guards long-term holdings.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>A result of 'not exposed' means only that the public key has not appeared on-chain. It is not a security guarantee. Quantum timelines are unpredictable; nothing here is investment or legal advice.</p>
+  <p class="fine">
+    <a href="https://github.com/btcqradar/btcqradar.github.io" target="_blank" rel="noopener">MIT licensed · open source</a>
+    — Exposure model informed by ChainQuery's quantum-exposure report and the public-key enumeration in BIP-361.
+  </p>
+</footer>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{root}}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="canonical" href="{{site.base}}{{path}}">
+{{hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="{{site.base}}{{path}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.title}}">
+<meta name="twitter:description" content="{{meta.description}}">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("dark");return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="{{root}}assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BTC Quantum Radar","applicationCategory":"SecurityApplication","operatingSystem":"Web","inLanguage":"{{htmlLang}}","description":"{{meta.description}}","url":"{{site.base}}{{path}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="{{root}}">
+    <img class="brand-logo" src="{{root}}assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">{{brand}}</span>
+  </a>
+  <div class="head-tools">
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+{{langmenu}}
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">{{brand}}</h1>
+    <p class="hero-tagline">{{hero.tagline}}</p>
+    <p class="hero-note">{{hero.note}}</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <p class="eyebrow">{{tool.eyebrow}}</p>
+    <form id="form" autocomplete="off">
+      <label class="hint" for="input">{{tool.hint}}</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="{{tool.placeholder}}"></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">{{tool.submit}}</button>
+        <button class="btn" id="example" type="button">{{tool.example}}</button>
+        <button class="btn" id="clear" type="button">{{tool.clear}}</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">{{tool.import}}<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">{{tool.export}}</button>
+      </div>
+      <p class="progress" id="progress" hidden>{{tool.progress}}</p>
+    </form>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">{{dash.title}}</h2>
+    <p class="section-sub">{{dash.sub}}</p>
+{{DASH}}
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">{{vectors.title}}</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>{{vectors.onchain.title}}</h3>
+        <p>{{vectors.onchain.body}}</p>
+        <p class="fine">{{vectors.onchain.note}}</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>{{vectors.mempool.title}}</h3>
+        <p>{{vectors.mempool.body}}</p>
+        <p class="fine">{{vectors.mempool.note}}</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>{{vectors.offchain.title}}</h3>
+        <p>{{vectors.offchain.body}}</p>
+        <p class="fine">{{vectors.offchain.note}}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">{{method.title}}</h2>
+    <p class="section-sub">{{method.intro}}</p>
+
+    <h3 class="sub-title">{{method.table_title}}</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>{{method.col_type}}</th>
+            <th>{{method.col_when}}</th>
+            <th>{{method.col_how}}</th>
+          </tr>
+        </thead>
+        <tbody>
+{{typetable}}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">{{method.data_title}}</h3>
+    <ul class="bullets">
+{{bullets}}
+    </ul>
+
+    <h3 class="sub-title">{{method.todo_title}}</h3>
+    <ul class="bullets">
+{{todo}}
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>{{footer.disclaimer}}</p>
+  <p class="fine">
+    <a href="https://github.com/btcqradar/btcqradar.github.io" target="_blank" rel="noopener">{{footer.license}}</a>
+    — {{footer.credit}}
+  </p>
+</footer>
+
+<script type="module" src="{{root}}assets/js/app.js"></script>
+</body>
+</html>

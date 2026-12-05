@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?</title>
+<meta name="description" content="Comprueba si una dirección de Bitcoin, Ethereum o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="canonical" href="https://btcqradar.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://btcqradar.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcqradar.github.io/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcqradar.github.io/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://btcqradar.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://btcqradar.github.io/ko/">
+<link rel="alternate" hreflang="ru" href="https://btcqradar.github.io/ru/">
+<link rel="alternate" hreflang="es" href="https://btcqradar.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://btcqradar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?">
+<meta property="og:description" content="Comprueba si una dirección de Bitcoin, Ethereum o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.">
+<meta property="og:url" content="https://btcqradar.github.io/es/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?">
+<meta name="twitter:description" content="Comprueba si una dirección de Bitcoin, Ethereum o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("dark");return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BTC Quantum Radar","applicationCategory":"SecurityApplication","operatingSystem":"Web","inLanguage":"es","description":"Comprueba si una dirección de Bitcoin, Ethereum o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.","url":"https://btcqradar.github.io/es/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="../">
+    <img class="brand-logo" src="../assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC Radar Cuántico</span>
+  </a>
+  <div class="head-tools">
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/" hreflang="en"><span>English</span></a>
+        <a href="/zh/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/" hreflang="zh-Hant"><span>繁體中文</span></a>
+        <a href="/ja/" hreflang="ja"><span>日本語</span></a>
+        <a href="/ko/" hreflang="ko"><span>한국어</span></a>
+        <a href="/ru/" hreflang="ru"><span>Русский</span></a>
+        <a href="/es/" hreflang="es" class="is-current" aria-current="page"><span>Español</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">BTC Radar Cuántico</h1>
+    <p class="hero-tagline">Comprueba si tu dirección está expuesta al riesgo de la computación cuántica.</p>
+    <p class="hero-note">Cada comprobación se ejecuta en tu navegador. No se registran las direcciones.</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <p class="eyebrow">Comprobación de direcciones</p>
+    <form id="form" autocomplete="off">
+      <label class="hint" for="input">Una dirección por línea, o separadas por comas</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="bc1q...
+0x...
+9WzDX..."></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">Comprobar exposición</button>
+        <button class="btn" id="example" type="button">Cargar ejemplos</button>
+        <button class="btn" id="clear" type="button">Limpiar</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">Importar CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">Exportar CSV</button>
+      </div>
+      <p class="progress" id="progress" hidden>Consultando nodos públicos…</p>
+    </form>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">Exposición cuántica de Bitcoin</h2>
+    <p class="section-sub">Cuántos BTC están en direcciones cuya clave pública ya se ha publicado en la cadena.</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">BTC en riesgo</p>
+        <div class="headline-badge"><span>7,223,596 BTC</span></div>
+        <p class="headline-sub">
+          <span class="headline-usd" data-btc="7223596.085123"></span>35.9% del suministro en circulación
+          · Instantánea 2026-11-29
+          · variación semanal <b>+28,367 BTC</b>
+        </p>
+      </div>
+
+      <div class="composition">
+        <p class="eyebrow">Composición por tipo de script</p>
+        <div class="bar" role="img" aria-label="Composición por tipo de script"><span style="width:23.738%;background:#d97706" title="P2PK"></span><span style="width:2.991%;background:#92400e" title="P2TR"></span><span style="width:16.045%;background:#7c3aed" title="P2PKH"></span><span style="width:15.891%;background:#0284c7" title="P2SH"></span><span style="width:30.310%;background:#16a34a" title="P2WPKH"></span><span style="width:11.025%;background:#dc2626" title="P2WSH"></span></div>
+        <ul class="legend"><li><span class="swatch" style="background:#d97706"></span><span class="legend-name">P2PK</span><span class="legend-value">1,714,726 BTC</span></li><li><span class="swatch" style="background:#92400e"></span><span class="legend-name">P2TR</span><span class="legend-value">216,089 BTC</span></li><li><span class="swatch" style="background:#7c3aed"></span><span class="legend-name">P2PKH</span><span class="legend-value">1,158,993 BTC</span></li><li><span class="swatch" style="background:#0284c7"></span><span class="legend-name">P2SH</span><span class="legend-value">1,147,926 BTC</span></li><li><span class="swatch" style="background:#16a34a"></span><span class="legend-name">P2WPKH</span><span class="legend-value">2,189,449 BTC</span></li><li><span class="swatch" style="background:#dc2626"></span><span class="legend-name">P2WSH</span><span class="legend-value">796,412 BTC</span></li>
+          <li><span class="swatch swatch-safe"></span><span class="legend-name">No expuesto</span><span class="legend-value">12,897,674 BTC</span></li>
+        </ul>
+      </div>
+
+      <div class="stats"><div class="stat"><p class="eyebrow">P2WPKH</p><p class="stat-value">2,189,449</p><p class="stat-sub">30.3% del total expuesto</p></div><div class="stat"><p class="eyebrow">P2PK</p><p class="stat-value">1,714,726</p><p class="stat-sub">23.7% del total expuesto</p></div><div class="stat"><p class="eyebrow">P2PKH</p><p class="stat-value">1,158,993</p><p class="stat-sub">16.0% del total expuesto</p></div><div class="stat"><p class="eyebrow">P2SH</p><p class="stat-value">1,147,926</p><p class="stat-sub">15.9% del total expuesto</p></div><div class="stat"><p class="eyebrow">P2WSH</p><p class="stat-value">796,412</p><p class="stat-sub">11.0% del total expuesto</p></div><div class="stat"><p class="eyebrow">P2TR</p><p class="stat-value">216,089</p><p class="stat-sub">3.0% del total expuesto</p></div></div>
+      <p class="fine">Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real.</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">Tres formas en que una clave se vuelve pública</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>En la cadena</h3>
+        <p>La clave pública se escribe en la cadena de bloques para siempre. P2PK, P2MS y P2TR son así desde su creación; los tipos de dirección con hash llegan a ese punto en su primer gasto, cuando la clave acaba en el scriptSig o en el witness.</p>
+        <p class="fine">Este es el caso de recolectar ahora y descifrar después: recopilar hoy, resolver cuando llegue el hardware.</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>En el mempool</h3>
+        <p>Gastar un UTXO exige difundir la clave. Un atacante tiene que derivar la clave privada antes de que la transacción se mine: aproximadamente un bloque, unos diez minutos.</p>
+        <p class="fine">Una vez confirmada, y suponiendo que la dirección no se reutilice, esa clave ya no protege ninguna moneda sin gastar.</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>Fuera de la cadena</h3>
+        <p>Firmar un mensaje con la clave privada y publicar la firma —personal_sign, EIP-712, un PSBT compartido— expone la clave exactamente igual que un gasto.</p>
+        <p class="fine">Este comprobador no puede detectarlo, así que cualquier resultado de «no expuesta» es un límite inferior.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">Cómo se calcula el veredicto</h2>
+    <p class="section-sub">Una dirección es vulnerable a la computación cuántica por una única razón: su clave pública se ha hecho pública. El importe, la antigüedad y la novedad de la dirección no importan. Por eso cada comprobación responde a una sola pregunta: dónde está la clave pública ahora mismo.</p>
+
+    <h3 class="sub-title">Riesgo por tipo de dirección</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>La clave se vuelve pública</th>
+            <th>Criterio del veredicto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">Pay-to-Public-Key</span></th><td>Al crear la salida</td><td>La clave está literalmente en el ScriptPubKey</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">Pay-to-Multi-Sig (multifirma desnuda)</span></th><td>Al crear la salida</td><td>Las N claves están literalmente allí</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR</span><span class="t-full">Pay-to-Taproot</span></th><td>Al crear la dirección</td><td>La dirección es la clave x-only</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH</span><span class="t-full">Pay-to-Public-Key-Hash</span></th><td>Tras el primer gasto</td><td>La clave acaba en el scriptSig</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH</span><span class="t-full">Pay-to-Witness-Public-Key-Hash</span></th><td>Tras el primer gasto</td><td>La clave acaba en el witness</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH</span><span class="t-full">Pay-to-Script-Hash</span></th><td>Cuando se revela el script</td><td>El redeem script contiene una clave</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">Pay-to-Witness-Script-Hash</span></th><td>Cuando se revela el script</td><td>El witness script contiene una clave</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">Cuenta de propiedad externa</span></th><td>Tras la primera transacción de salida</td><td>La dirección es keccak256(clave)[12:]</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">Contrato</span><span class="t-full">Cuenta de contrato inteligente</span></th><td>No aplicable</td><td>No existe ninguna clave privada</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">Cuenta de Solana</span><span class="t-full">Cuenta con par de claves Ed25519</span></th><td>Al crear la cuenta</td><td>La dirección es la clave Ed25519</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">Dirección derivada de un programa</span></th><td>No aplicable</td><td>Fuera de la curva, no existe ninguna clave</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Fuentes de datos y limitaciones</h3>
+    <ul class="bullets">
+      <li><b>Bitcoin</b> — la decodificación de direcciones se hace en local (bech32, bech32m, base58check). Los saldos y el historial de gastos provienen de mempool.space vía Esplora; un recuento de salidas gastadas superior a cero significa que la clave está en la cadena.</li>
+      <li><b>Ethereum</b> — JSON-RPC público. Un nonce mayor que cero significa que la cuenta ha firmado, así que la clave es recuperable. eth_getCode distingue entre EOAs, delegaciones EIP-7702 y contratos.</li>
+      <li><b>Solana</b> — la descompresión del punto Ed25519 se hace en local para comprobar si la dirección está sobre la curva; los saldos y las tenencias SPL provienen de JSON-RPC público.</li>
+      <li><b>Limitaciones</b> — esto es un límite inferior. Las filtraciones de firmas fuera de la cadena no se pueden ver. El recorrido del historial se limita a 250 transacciones, así que las direcciones más antiguas informan de su primera revelación como un límite inferior. El estado del mempool depende de la visión en tiempo real del nodo.</li>
+    </ul>
+
+    <h3 class="sub-title">Qué puedes hacer</h3>
+    <ul class="bullets">
+      <li>Mantén actualizado el software de tu cartera.</li>
+      <li>Usa P2WPKH para una sola firma y P2WSH para multisig. Evita mantener fondos a largo plazo en Taproot.</li>
+      <li>No reutilices nunca una dirección ni un hash de script: es la única protección que hoy funciona de verdad.</li>
+      <li>No firmes mensajes con una clave privada que proteja tenencias a largo plazo.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>Un resultado de «no expuesta» significa únicamente que la clave pública no ha aparecido en la cadena. No es una garantía de seguridad. Los plazos de la computación cuántica son impredecibles; nada de esto es asesoramiento financiero ni jurídico.</p>
+  <p class="fine">
+    <a href="https://github.com/btcqradar/btcqradar.github.io" target="_blank" rel="noopener">Licencia MIT · código abierto</a>
+    — El modelo de exposición se basa en el informe de exposición cuántica de ChainQuery y en la enumeración de claves públicas del BIP-361.
+  </p>
+</footer>
+
+<script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

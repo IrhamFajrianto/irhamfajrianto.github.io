@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 양자 위험 진단 — 내 주소가 양자 공격에 노출되었는지 확인</title>
+<meta name="description" content="비트코인, 이더리움, 솔라나 주소가 이미 온체인에 공개키를 드러냈는지 확인하세요. 공개키가 노출된 주소는 Shor 알고리즘을 돌리는 양자 공격자의 표적이 됩니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="canonical" href="https://btcqradar.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://btcqradar.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcqradar.github.io/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcqradar.github.io/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://btcqradar.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://btcqradar.github.io/ko/">
+<link rel="alternate" hreflang="ru" href="https://btcqradar.github.io/ru/">
+<link rel="alternate" hreflang="es" href="https://btcqradar.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://btcqradar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="BTC 양자 위험 진단 — 내 주소가 양자 공격에 노출되었는지 확인">
+<meta property="og:description" content="비트코인, 이더리움, 솔라나 주소가 이미 온체인에 공개키를 드러냈는지 확인하세요. 공개키가 노출된 주소는 Shor 알고리즘을 돌리는 양자 공격자의 표적이 됩니다.">
+<meta property="og:url" content="https://btcqradar.github.io/ko/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTC 양자 위험 진단 — 내 주소가 양자 공격에 노출되었는지 확인">
+<meta name="twitter:description" content="비트코인, 이더리움, 솔라나 주소가 이미 온체인에 공개키를 드러냈는지 확인하세요. 공개키가 노출된 주소는 Shor 알고리즘을 돌리는 양자 공격자의 표적이 됩니다.">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("dark");return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BTC Quantum Radar","applicationCategory":"SecurityApplication","operatingSystem":"Web","inLanguage":"ko","description":"비트코인, 이더리움, 솔라나 주소가 이미 온체인에 공개키를 드러냈는지 확인하세요. 공개키가 노출된 주소는 Shor 알고리즘을 돌리는 양자 공격자의 표적이 됩니다.","url":"https://btcqradar.github.io/ko/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="../">
+    <img class="brand-logo" src="../assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC 양자 위험 진단</span>
+  </a>
+  <div class="head-tools">
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/" hreflang="en"><span>English</span></a>
+        <a href="/zh/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/" hreflang="zh-Hant"><span>繁體中文</span></a>
+        <a href="/ja/" hreflang="ja"><span>日本語</span></a>
+        <a href="/ko/" hreflang="ko" class="is-current" aria-current="page"><span>한국어</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+        <a href="/ru/" hreflang="ru"><span>Русский</span></a>
+        <a href="/es/" hreflang="es"><span>Español</span></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">BTC 양자 위험 진단</h1>
+    <p class="hero-tagline">주소가 양자 컴퓨팅 위험에 노출되어 있는지 확인하세요.</p>
+    <p class="hero-note">모든 검사는 브라우저 안에서 실행됩니다. 주소는 기록되지 않습니다.</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <p class="eyebrow">주소 확인</p>
+    <form id="form" autocomplete="off">
+      <label class="hint" for="input">한 줄에 주소 하나씩 입력하거나 쉼표로 구분하세요</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="bc1q...
+0x...
+9WzDX..."></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">노출 여부 확인</button>
+        <button class="btn" id="example" type="button">예시 불러오기</button>
+        <button class="btn" id="clear" type="button">지우기</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">CSV 가져오기<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">CSV 내보내기</button>
+      </div>
+      <p class="progress" id="progress" hidden>퍼블릭 노드에 조회하는 중…</p>
+    </form>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">비트코인 양자 노출</h2>
+    <p class="section-sub">공개키가 이미 온체인에 공개된 주소에 얼마나 많은 BTC가 들어 있는지.</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">위험에 노출된 BTC</p>
+        <div class="headline-badge"><span>7,223,596 BTC</span></div>
+        <p class="headline-sub">
+          <span class="headline-usd" data-btc="7223596.085123"></span>35.9% 유통 공급량 대비
+          · 스냅샷 2026-11-29
+          · 전주 대비 <b>+28,367 BTC</b>
+        </p>
+      </div>
+
+      <div class="composition">
+        <p class="eyebrow">스크립트 유형별 구성</p>
+        <div class="bar" role="img" aria-label="스크립트 유형별 구성"><span style="width:23.738%;background:#d97706" title="P2PK"></span><span style="width:2.991%;background:#92400e" title="P2TR"></span><span style="width:16.045%;background:#7c3aed" title="P2PKH"></span><span style="width:15.891%;background:#0284c7" title="P2SH"></span><span style="width:30.310%;background:#16a34a" title="P2WPKH"></span><span style="width:11.025%;background:#dc2626" title="P2WSH"></span></div>
+        <ul class="legend"><li><span class="swatch" style="background:#d97706"></span><span class="legend-name">P2PK</span><span class="legend-value">1,714,726 BTC</span></li><li><span class="swatch" style="background:#92400e"></span><span class="legend-name">P2TR</span><span class="legend-value">216,089 BTC</span></li><li><span class="swatch" style="background:#7c3aed"></span><span class="legend-name">P2PKH</span><span class="legend-value">1,158,993 BTC</span></li><li><span class="swatch" style="background:#0284c7"></span><span class="legend-name">P2SH</span><span class="legend-value">1,147,926 BTC</span></li><li><span class="swatch" style="background:#16a34a"></span><span class="legend-name">P2WPKH</span><span class="legend-value">2,189,449 BTC</span></li><li><span class="swatch" style="background:#dc2626"></span><span class="legend-name">P2WSH</span><span class="legend-value">796,412 BTC</span></li>
+          <li><span class="swatch swatch-safe"></span><span class="legend-name">노출되지 않음</span><span class="legend-value">12,897,674 BTC</span></li>
+        </ul>
+      </div>
+
+      <div class="stats"><div class="stat"><p class="eyebrow">P2WPKH</p><p class="stat-value">2,189,449</p><p class="stat-sub">30.3% 노출 총액 대비</p></div><div class="stat"><p class="eyebrow">P2PK</p><p class="stat-value">1,714,726</p><p class="stat-sub">23.7% 노출 총액 대비</p></div><div class="stat"><p class="eyebrow">P2PKH</p><p class="stat-value">1,158,993</p><p class="stat-sub">16.0% 노출 총액 대비</p></div><div class="stat"><p class="eyebrow">P2SH</p><p class="stat-value">1,147,926</p><p class="stat-sub">15.9% 노출 총액 대비</p></div><div class="stat"><p class="eyebrow">P2WSH</p><p class="stat-value">796,412</p><p class="stat-sub">11.0% 노출 총액 대비</p></div><div class="stat"><p class="eyebrow">P2TR</p><p class="stat-value">216,089</p><p class="stat-sub">3.0% 노출 총액 대비</p></div></div>
+      <p class="fine">출처: ChainQuery 양자 노출 데이터셋. 수치는 추정치이며 실시간 원장 집계가 아닙니다.</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">키가 공개되는 세 가지 경로</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>온체인</h3>
+        <p>공개키가 블록체인에 영구히 기록됩니다. P2PK, P2MS, P2TR은 생성 시점부터 이 상태이고, 해시 주소 유형은 첫 지출 때 키가 scriptSig나 witness에 들어가면서 이 상태가 됩니다.</p>
+        <p class="fine">지금 수집하고 나중에 복호화하는 사례입니다. 오늘 모아 두고, 하드웨어가 갖춰지면 푸는 방식입니다.</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>mempool 안에서</h3>
+        <p>UTXO를 지출하려면 키를 브로드캐스트해야 합니다. 공격자는 트랜잭션이 채굴되기 전, 대략 한 블록인 약 10분 안에 개인키를 복원해야 합니다.</p>
+        <p class="fine">확정되었고 주소를 재사용하지 않았다면, 그 키가 지켜야 할 미사용 코인은 남아 있지 않습니다.</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>오프체인</h3>
+        <p>개인키로 메시지에 서명하고 그 서명을 공개하는 일 — personal_sign, EIP-712, 공유된 PSBT — 은 지출과 똑같이 키를 노출합니다.</p>
+        <p class="fine">이 검사기로는 감지할 수 없으므로 '노출되지 않음' 결과는 하한값으로 보아야 합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">판정은 어떻게 계산되는가</h2>
+    <p class="section-sub">주소가 양자 공격에 취약한 이유는 단 하나입니다. 공개키가 공개되었기 때문입니다. 금액, 보유 기간, 주소가 얼마나 새것인지는 상관이 없습니다. 그래서 모든 검사는 하나의 질문에 답합니다. 공개키가 지금 어디에 있는가.</p>
+
+    <h3 class="sub-title">주소 유형별 위험</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>유형</th>
+            <th>키가 공개되는 시점</th>
+            <th>판정 기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">공개키 지급</span></th><td>출력이 생성될 때</td><td>키가 ScriptPubKey에 그대로 있음</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">베어 multisig 지급</span></th><td>출력이 생성될 때</td><td>N개 키가 모두 그대로 있음</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR</span><span class="t-full">Taproot 지급</span></th><td>주소가 생성될 때</td><td>주소가 x-only 키 자체임</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH</span><span class="t-full">공개키 해시 지급</span></th><td>첫 지출 이후</td><td>키가 scriptSig에 들어감</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH</span><span class="t-full">witness 공개키 해시 지급</span></th><td>첫 지출 이후</td><td>키가 witness에 들어감</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH</span><span class="t-full">스크립트 해시 지급</span></th><td>스크립트가 드러날 때</td><td>redeem script에 키가 포함됨</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">witness 스크립트 해시 지급</span></th><td>스크립트가 드러날 때</td><td>witness script에 키가 포함됨</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">외부 소유 계정</span></th><td>첫 발신 트랜잭션 이후</td><td>주소는 keccak256(key)[12:]</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">컨트랙트</span><span class="t-full">스마트 컨트랙트 계정</span></th><td>해당 없음</td><td>개인키가 존재하지 않음</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">솔라나 계정</span><span class="t-full">Ed25519 키페어 계정</span></th><td>계정이 생성될 때</td><td>주소가 Ed25519 키 자체임</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">프로그램 파생 주소</span></th><td>해당 없음</td><td>곡선 밖이라 키가 존재하지 않음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">데이터 출처와 한계</h3>
+    <ul class="bullets">
+      <li><b>비트코인</b> — 주소 디코딩은 로컬에서 실행됩니다(bech32, bech32m, base58check). 잔액과 지출 이력은 Esplora를 통해 mempool.space에서 가져옵니다. 사용된 출력 수가 0보다 크면 키가 온체인에 있다는 뜻입니다.</li>
+      <li><b>이더리움</b> — 공개 JSON-RPC를 씁니다. nonce가 0보다 크면 계정이 서명한 적이 있다는 뜻이므로 키를 복원할 수 있습니다. eth_getCode로 EOA, EIP-7702 위임, 컨트랙트를 구분합니다.</li>
+      <li><b>솔라나</b> — 주소가 곡선 위에 있는지 확인하려고 Ed25519 점 복원을 로컬에서 수행합니다. 잔액과 SPL 보유량은 공개 JSON-RPC에서 가져옵니다.</li>
+      <li><b>한계</b> — 이 결과는 하한값입니다. 오프체인 서명 유출은 볼 수 없습니다. 이력 조회는 250건의 트랜잭션까지만 진행되므로, 오래된 주소는 최초 노출 시점을 하한으로 보고합니다. mempool 상태는 노드가 실시간으로 보는 시점에 따라 달라집니다.</li>
+    </ul>
+
+    <h3 class="sub-title">할 수 있는 일</h3>
+    <ul class="bullets">
+      <li>지갑 소프트웨어를 최신 상태로 유지하세요.</li>
+      <li>단일 서명에는 P2WPKH를, multisig에는 P2WSH를 사용하세요. Taproot에 장기 보유 자금을 두지 마세요.</li>
+      <li>주소나 스크립트 해시를 재사용하지 마세요. 오늘 실제로 효과가 있는 유일한 보호책입니다.</li>
+      <li>장기 보유 자산을 지키는 개인키로 메시지에 서명하지 마세요.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>'노출되지 않음' 결과는 공개키가 아직 온체인에 나타나지 않았다는 뜻일 뿐입니다. 보안을 보장하는 것은 아닙니다. 양자 컴퓨터의 일정은 예측할 수 없으며, 이 내용은 투자나 법률 조언이 아닙니다.</p>
+  <p class="fine">
+    <a href="https://github.com/btcqradar/btcqradar.github.io" target="_blank" rel="noopener">MIT 라이선스 · 오픈 소스</a>
+    — 노출 모델은 ChainQuery의 양자 노출 보고서와 BIP-361의 공개키 열거 방식을 참고했습니다.
+  </p>
+</footer>
+
+<script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

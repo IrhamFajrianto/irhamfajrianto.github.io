@@ -1,0 +1,307 @@
+{
+  "lang": "es",
+  "htmlLang": "es",
+  "dir": "ltr",
+  "path": "es/",
+  "name": "Español",
+  "brand": "BTC Radar Cuántico",
+  "meta": {
+    "title": "BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?",
+    "description": "Comprueba si una dirección de Bitcoin, Ethereum o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor."
+  },
+  "nav": {
+    "check": "Comprobar",
+    "dashboard": "Exposición de Bitcoin",
+    "method": "Cómo funciona",
+    "source": "Código fuente"
+  },
+  "hero": {
+    "note": "Cada comprobación se ejecuta en tu navegador. No se registran las direcciones.",
+    "tagline": "Comprueba si tu dirección está expuesta al riesgo de la computación cuántica."
+  },
+  "tool": {
+    "eyebrow": "Comprobación de direcciones",
+    "hint": "Una dirección por línea, o separadas por comas",
+    "placeholder": "bc1q...\n0x...\n9WzDX...",
+    "submit": "Comprobar exposición",
+    "example": "Cargar ejemplos",
+    "clear": "Limpiar",
+    "import": "Importar CSV",
+    "export": "Exportar CSV",
+    "share": "Copiar enlace para compartir",
+    "progress": "Consultando nodos públicos…",
+    "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum ni Solana."
+  },
+  "status": {
+    "safe": {
+      "label": "No expuesta",
+      "tone": "la clave pública sigue detrás del hash"
+    },
+    "mempool": {
+      "label": "Ventana de mempool",
+      "tone": "la clave pública se está difundiendo ahora mismo — unos 10 minutos"
+    },
+    "exposed": {
+      "label": "Expuesta",
+      "tone": "la clave pública está permanentemente en la cadena"
+    },
+    "always": {
+      "label": "Expuesta por diseño",
+      "tone": "pública desde su creación; la reutilización es irrelevante"
+    },
+    "na": {
+      "label": "No aplicable",
+      "tone": "no hay clave privada que reconstruir"
+    },
+    "empty": {
+      "label": "Vacía",
+      "tone": "nunca recibió fondos"
+    },
+    "error": {
+      "label": "Consulta fallida",
+      "tone": ""
+    }
+  },
+  "result": {
+    "value_label": "En riesgo actualmente",
+    "created": "Primeros fondos recibidos",
+    "revealed": "Clave pública revelada",
+    "since_creation": "Desde su creación",
+    "keep": "Qué mantener",
+    "act": "Qué hacer",
+    "shown": "Mostrando",
+    "of": "de",
+    "addresses": "direcciones",
+    "at_risk": "en riesgo"
+  },
+  "dash": {
+    "title": "Exposición cuántica de Bitcoin",
+    "sub": "Cuántos BTC están en direcciones cuya clave pública ya se ha publicado en la cadena.",
+    "total_eyebrow": "BTC en riesgo",
+    "composition": "Composición por tipo de script",
+    "unexposed": "No expuesto",
+    "always_kind": "Expuesto desde su creación",
+    "reuse_kind": "Expuesto al reutilizarse",
+    "pct": "del suministro en circulación",
+    "snapshot": "Instantánea",
+    "weekly": "variación semanal",
+    "of_exposure": "del total expuesto",
+    "source": "Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real."
+  },
+  "column": {
+    "status": "Estado",
+    "address": "Dirección",
+    "chain": "Cadena / tipo",
+    "value": "En riesgo",
+    "age": "Tiempo expuesta"
+  },
+  "types": {
+    "p2pk": {
+      "name": "P2PK",
+      "full": "Pay-to-Public-Key",
+      "headline": "La clave pública está escrita en el script de bloqueo",
+      "why": "P2PK no tiene formato de dirección. La clave pública completa está en el ScriptPubKey de la salida, así que es pública en el mismo momento en que llegan las monedas. No hay ninguna capa de hash por medio.",
+      "action": "Mueve las monedas a una dirección P2WPKH nueva. La salida antigua no se puede reconvertir; solo se puede abandonar."
+    },
+    "p2ms": {
+      "name": "P2MS",
+      "full": "Pay-to-Multi-Sig (multifirma desnuda)",
+      "headline": "Todas las claves del quórum son visibles",
+      "why": "Un script multisig desnudo enumera cada clave pública en el ScriptPubKey. Recuperar cualquiera de ellas basta para falsificar una firma válida.",
+      "action": "Migra a multisig P2WSH con claves recién generadas."
+    },
+    "p2pkh": {
+      "name": "P2PKH",
+      "full": "Pay-to-Public-Key-Hash",
+      "headline": "Protegida por hash, pero solo hasta el primer gasto",
+      "why": "La dirección es el HASH160 de la clave. Mientras no se gaste, la clave permanece oculta. En el momento en que esta dirección gasta una vez, la clave queda permanentemente en el scriptSig, y todas las monedas que se le envíen después pierden esa protección.",
+      "action": "Deja de recibir fondos aquí. Barre el saldo a una dirección que nunca se haya usado."
+    },
+    "p2wpkh": {
+      "name": "P2WPKH",
+      "full": "Pay-to-Witness-Public-Key-Hash",
+      "headline": "La misma protección por hash; la clave se filtra por el witness",
+      "why": "Protección idéntica a la de P2PKH, salvo que la clave aparece en el campo witness en lugar del scriptSig al gastar. Si la dirección se ha reutilizado alguna vez, trata la clave como pública.",
+      "action": "Deja de reutilizarla. Los nuevos pagos deberían ir a una dirección P2WPKH nueva: la opción correcta para una sola firma."
+    },
+    "p2sh": {
+      "name": "P2SH",
+      "full": "Pay-to-Script-Hash",
+      "headline": "Gastar revela el redeem script",
+      "why": "Un gasto revela todo el redeem script, incluidas las claves públicas que contenga. Los scripts multisig y los CHECKSIG de una sola clave se filtran; los de solo timelock o solo hashlock puede que no, pero hoy son poco frecuentes.",
+      "action": "Migra a P2WSH. En un multisig, trata todas y cada una de las claves que lo componen como ya expuestas."
+    },
+    "p2wsh": {
+      "name": "P2WSH",
+      "full": "Pay-to-Witness-Script-Hash",
+      "headline": "Gastar revela el witness script",
+      "why": "Como en P2SH, el script se hace público al gastar. Se revela cada clave de un multisig, y si alguna de esas claves firmó en su día un mensaje fuera de la cadena que se publicó, un atacante puede emparejarlo con el hash del script.",
+      "action": "Migra a un script P2WSH construido desde cero y rota todas las claves que lo componen."
+    },
+    "p2tr": {
+      "name": "P2TR",
+      "full": "Pay-to-Taproot",
+      "headline": "La dirección es la clave pública",
+      "why": "BIP-341 usa como dirección la propia clave pública x-only de 32 bytes, ya ajustada. No hay capa de hash, así que la clave se puede reconstruir solo con la dirección: no hace falta ningún gasto ni ninguna transacción.",
+      "action": "El único remedio es no mantener fondos a largo plazo en Taproot. Pasa a P2WPKH o P2WSH."
+    },
+    "unknown_witness": {
+      "name": "Versión de witness desconocida",
+      "full": "Versión de segwit desconocida",
+      "headline": "Una versión de witness que este comprobador no modela",
+      "why": "Se trata de una versión de witness futura o no estándar. No se puede determinar su modelo de exposición de la clave pública.",
+      "action": "Confirma el origen de la dirección antes de sacar conclusiones."
+    },
+    "testnet": {
+      "name": "Testnet",
+      "full": "Testnet / Regtest",
+      "headline": "No es una dirección de mainnet",
+      "why": "Es una dirección de testnet o regtest. Los fondos de mainnet no se ven afectados.",
+      "action": "No hay nada que hacer."
+    },
+    "eoa": {
+      "name": "EOA",
+      "full": "Cuenta de propiedad externa",
+      "headline": "Una dirección es un hash de la clave, hasta la primera transacción de salida",
+      "why": "Una dirección de Ethereum son los últimos 20 bytes del keccak256 de la clave pública. Si la cuenta nunca ha enviado una transacción, la clave sigue oculta detrás de ese hash. Una sola transacción de salida la deja permanentemente en la cadena, porque cualquiera puede recuperarla a partir de la firma.",
+      "action": "Esta cuenta ya no se puede volver a hacer segura. Crea una nueva, mueve los activos y da de baja la dirección antigua."
+    },
+    "eoa_7702": {
+      "name": "EOA (EIP-7702)",
+      "full": "Cuenta de propiedad externa delegada",
+      "headline": "Delegada a un contrato, pero sigue siendo una clave rompible",
+      "why": "Esta cuenta ha delegado la ejecución a un contrato según EIP-7702, pero sigue siendo una EOA: la controla una clave privada secp256k1. La delegación no aporta ninguna protección cuántica.",
+      "action": "Trátala como una EOA normal: migra los activos y da de baja la dirección."
+    },
+    "contract": {
+      "name": "Contrato",
+      "full": "Cuenta de contrato inteligente",
+      "headline": "No hay clave privada que robar, pero el control está en otro sitio",
+      "why": "Una cuenta de contrato no tiene una clave privada correspondiente, así que no es un objetivo directo para la recuperación de claves. El propietario o los firmantes que la controlan suelen ser EOAs, y el riesgo se traslada a ellos.",
+      "action": "Comprueba la EOA, o los firmantes del multisig, que controlan este contrato."
+    },
+    "sol_eoa": {
+      "name": "Cuenta de Solana",
+      "full": "Cuenta con par de claves Ed25519",
+      "headline": "La dirección es la clave pública",
+      "why": "Una dirección de Solana es la codificación base58 de una clave pública Ed25519 de 32 bytes. A diferencia de Bitcoin y Ethereum, no hay capa de hash, así que la clave es pública desde el segundo en que existe la cuenta.",
+      "action": "En Solana no hay periodo de transición. La única opción es mover el valor antes de que la amenaza sea real."
+    },
+    "sol_pda": {
+      "name": "PDA",
+      "full": "Dirección derivada de un programa",
+      "headline": "Una dirección fuera de la curva, sin clave privada",
+      "why": "Un PDA se deriva deliberadamente fuera de la curva Ed25519, de modo que no puede existir ninguna clave privada para él. Los fondos se gobiernan mediante la lógica del programa, no mediante una clave que se pueda recuperar.",
+      "action": "Revisa en su lugar la autoridad de actualización y las claves de gobernanza del programa."
+    },
+    "sol_token_account": {
+      "name": "Cuenta de tokens",
+      "full": "Cuenta de tokens SPL (normalmente una ATA)",
+      "headline": "La dirección es un PDA, pero una clave real controla los tokens",
+      "why": "Las cuentas de tokens SPL son casi siempre PDA fuera de la curva, sin clave propia. Su campo owner apunta a una cartera normal sobre la curva: esa es la clave que guarda el saldo. Juzgar solo esta dirección devolvería por error «no aplicable».",
+      "action": "Comprueba la cartera propietaria en lugar de la propia cuenta de tokens."
+    }
+  },
+  "vectors": {
+    "title": "Tres formas en que una clave se vuelve pública",
+    "onchain": {
+      "title": "En la cadena",
+      "body": "La clave pública se escribe en la cadena de bloques para siempre. P2PK, P2MS y P2TR son así desde su creación; los tipos de dirección con hash llegan a ese punto en su primer gasto, cuando la clave acaba en el scriptSig o en el witness.",
+      "note": "Este es el caso de recolectar ahora y descifrar después: recopilar hoy, resolver cuando llegue el hardware."
+    },
+    "mempool": {
+      "title": "En el mempool",
+      "body": "Gastar un UTXO exige difundir la clave. Un atacante tiene que derivar la clave privada antes de que la transacción se mine: aproximadamente un bloque, unos diez minutos.",
+      "note": "Una vez confirmada, y suponiendo que la dirección no se reutilice, esa clave ya no protege ninguna moneda sin gastar."
+    },
+    "offchain": {
+      "title": "Fuera de la cadena",
+      "body": "Firmar un mensaje con la clave privada y publicar la firma —personal_sign, EIP-712, un PSBT compartido— expone la clave exactamente igual que un gasto.",
+      "note": "Este comprobador no puede detectarlo, así que cualquier resultado de «no expuesta» es un límite inferior."
+    }
+  },
+  "method": {
+    "title": "Cómo se calcula el veredicto",
+    "intro": "Una dirección es vulnerable a la computación cuántica por una única razón: su clave pública se ha hecho pública. El importe, la antigüedad y la novedad de la dirección no importan. Por eso cada comprobación responde a una sola pregunta: dónde está la clave pública ahora mismo.",
+    "table_title": "Riesgo por tipo de dirección",
+    "col_type": "Tipo",
+    "col_when": "La clave se vuelve pública",
+    "col_how": "Criterio del veredicto",
+    "rows": {
+      "p2pk": {
+        "when": "Al crear la salida",
+        "how": "La clave está literalmente en el ScriptPubKey"
+      },
+      "p2ms": {
+        "when": "Al crear la salida",
+        "how": "Las N claves están literalmente allí"
+      },
+      "p2tr": {
+        "when": "Al crear la dirección",
+        "how": "La dirección es la clave x-only"
+      },
+      "p2pkh": {
+        "when": "Tras el primer gasto",
+        "how": "La clave acaba en el scriptSig"
+      },
+      "p2wpkh": {
+        "when": "Tras el primer gasto",
+        "how": "La clave acaba en el witness"
+      },
+      "p2sh": {
+        "when": "Cuando se revela el script",
+        "how": "El redeem script contiene una clave"
+      },
+      "p2wsh": {
+        "when": "Cuando se revela el script",
+        "how": "El witness script contiene una clave"
+      },
+      "eoa": {
+        "when": "Tras la primera transacción de salida",
+        "how": "La dirección es keccak256(clave)[12:]"
+      },
+      "contract": {
+        "when": "No aplicable",
+        "how": "No existe ninguna clave privada"
+      },
+      "sol_eoa": {
+        "when": "Al crear la cuenta",
+        "how": "La dirección es la clave Ed25519"
+      },
+      "sol_pda": {
+        "when": "No aplicable",
+        "how": "Fuera de la curva, no existe ninguna clave"
+      }
+    },
+    "data_title": "Fuentes de datos y limitaciones",
+    "bullets": [
+      "<b>Bitcoin</b> — la decodificación de direcciones se hace en local (bech32, bech32m, base58check). Los saldos y el historial de gastos provienen de mempool.space vía Esplora; un recuento de salidas gastadas superior a cero significa que la clave está en la cadena.",
+      "<b>Ethereum</b> — JSON-RPC público. Un nonce mayor que cero significa que la cuenta ha firmado, así que la clave es recuperable. eth_getCode distingue entre EOAs, delegaciones EIP-7702 y contratos.",
+      "<b>Solana</b> — la descompresión del punto Ed25519 se hace en local para comprobar si la dirección está sobre la curva; los saldos y las tenencias SPL provienen de JSON-RPC público.",
+      "<b>Limitaciones</b> — esto es un límite inferior. Las filtraciones de firmas fuera de la cadena no se pueden ver. El recorrido del historial se limita a 250 transacciones, así que las direcciones más antiguas informan de su primera revelación como un límite inferior. El estado del mempool depende de la visión en tiempo real del nodo."
+    ],
+    "todo_title": "Qué puedes hacer",
+    "todo": [
+      "Mantén actualizado el software de tu cartera.",
+      "Usa P2WPKH para una sola firma y P2WSH para multisig. Evita mantener fondos a largo plazo en Taproot.",
+      "No reutilices nunca una dirección ni un hash de script: es la única protección que hoy funciona de verdad.",
+      "No firmes mensajes con una clave privada que proteja tenencias a largo plazo."
+    ]
+  },
+  "footer": {
+    "disclaimer": "Un resultado de «no expuesta» significa únicamente que la clave pública no ha aparecido en la cadena. No es una garantía de seguridad. Los plazos de la computación cuántica son impredecibles; nada de esto es asesoramiento financiero ni jurídico.",
+    "license": "Licencia MIT · código abierto",
+    "credit": "El modelo de exposición se basa en el informe de exposición cuántica de ChainQuery y en la enumeración de claves públicas del BIP-361."
+  },
+  "labels": {
+    "btc": "Bitcoin",
+    "eth": "Ethereum",
+    "sol": "Solana",
+    "unknown": "Desconocido",
+    "structural": "Expuesta desde su creación",
+    "onchain": "Exposición en la cadena",
+    "mempool": "Ventana de mempool",
+    "not_onchain": "Clave nunca publicada",
+    "no_key": "Sin clave privada"
+  }
+}

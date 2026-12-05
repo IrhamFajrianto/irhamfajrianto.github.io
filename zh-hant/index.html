@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？</title>
+<meta name="description" content="檢查 Bitcoin、Ethereum 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="canonical" href="https://btcqradar.github.io/zh-hant/">
+<link rel="alternate" hreflang="en" href="https://btcqradar.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcqradar.github.io/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcqradar.github.io/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://btcqradar.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://btcqradar.github.io/ko/">
+<link rel="alternate" hreflang="ru" href="https://btcqradar.github.io/ru/">
+<link rel="alternate" hreflang="es" href="https://btcqradar.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://btcqradar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？">
+<meta property="og:description" content="檢查 Bitcoin、Ethereum 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。">
+<meta property="og:url" content="https://btcqradar.github.io/zh-hant/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？">
+<meta name="twitter:description" content="檢查 Bitcoin、Ethereum 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("dark");return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BTC Quantum Radar","applicationCategory":"SecurityApplication","operatingSystem":"Web","inLanguage":"zh-Hant","description":"檢查 Bitcoin、Ethereum 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。","url":"https://btcqradar.github.io/zh-hant/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="../">
+    <img class="brand-logo" src="../assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC 量子風險檢查</span>
+  </a>
+  <div class="head-tools">
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/" hreflang="en"><span>English</span></a>
+        <a href="/zh/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/" hreflang="zh-Hant" class="is-current" aria-current="page"><span>繁體中文</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+        <a href="/ja/" hreflang="ja"><span>日本語</span></a>
+        <a href="/ko/" hreflang="ko"><span>한국어</span></a>
+        <a href="/ru/" hreflang="ru"><span>Русский</span></a>
+        <a href="/es/" hreflang="es"><span>Español</span></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">BTC 量子風險檢查</h1>
+    <p class="hero-tagline">檢查您的地址是否暴露於量子運算的風險之下。</p>
+    <p class="hero-note">所有檢查都在你的瀏覽器中執行，地址不會被記錄。</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <p class="eyebrow">地址檢查</p>
+    <form id="form" autocomplete="off">
+      <label class="hint" for="input">每行一個地址，或以逗號分隔</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="bc1q...
+0x...
+9WzDX..."></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">檢查暴露狀況</button>
+        <button class="btn" id="example" type="button">載入範例</button>
+        <button class="btn" id="clear" type="button">清除</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">匯入 CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">匯出 CSV</button>
+      </div>
+      <p class="progress" id="progress" hidden>正在查詢公開節點…</p>
+    </form>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">Bitcoin 量子暴露狀況</h2>
+    <p class="section-sub">有多少 BTC 位於公鑰已在鏈上公開的地址上。</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">處於風險的 BTC</p>
+        <div class="headline-badge"><span>7,223,596 BTC</span></div>
+        <p class="headline-sub">
+          <span class="headline-usd" data-btc="7223596.085123"></span>35.9% 佔流通供給量
+          · 快照 2026-11-29
+          · 週增減 <b>+28,367 BTC</b>
+        </p>
+      </div>
+
+      <div class="composition">
+        <p class="eyebrow">依腳本類型分佈</p>
+        <div class="bar" role="img" aria-label="依腳本類型分佈"><span style="width:23.738%;background:#d97706" title="P2PK"></span><span style="width:2.991%;background:#92400e" title="P2TR"></span><span style="width:16.045%;background:#7c3aed" title="P2PKH"></span><span style="width:15.891%;background:#0284c7" title="P2SH"></span><span style="width:30.310%;background:#16a34a" title="P2WPKH"></span><span style="width:11.025%;background:#dc2626" title="P2WSH"></span></div>
+        <ul class="legend"><li><span class="swatch" style="background:#d97706"></span><span class="legend-name">P2PK</span><span class="legend-value">1,714,726 BTC</span></li><li><span class="swatch" style="background:#92400e"></span><span class="legend-name">P2TR</span><span class="legend-value">216,089 BTC</span></li><li><span class="swatch" style="background:#7c3aed"></span><span class="legend-name">P2PKH</span><span class="legend-value">1,158,993 BTC</span></li><li><span class="swatch" style="background:#0284c7"></span><span class="legend-name">P2SH</span><span class="legend-value">1,147,926 BTC</span></li><li><span class="swatch" style="background:#16a34a"></span><span class="legend-name">P2WPKH</span><span class="legend-value">2,189,449 BTC</span></li><li><span class="swatch" style="background:#dc2626"></span><span class="legend-name">P2WSH</span><span class="legend-value">796,412 BTC</span></li>
+          <li><span class="swatch swatch-safe"></span><span class="legend-name">未暴露</span><span class="legend-value">12,897,674 BTC</span></li>
+        </ul>
+      </div>
+
+      <div class="stats"><div class="stat"><p class="eyebrow">P2WPKH</p><p class="stat-value">2,189,449</p><p class="stat-sub">30.3% 佔暴露總額</p></div><div class="stat"><p class="eyebrow">P2PK</p><p class="stat-value">1,714,726</p><p class="stat-sub">23.7% 佔暴露總額</p></div><div class="stat"><p class="eyebrow">P2PKH</p><p class="stat-value">1,158,993</p><p class="stat-sub">16.0% 佔暴露總額</p></div><div class="stat"><p class="eyebrow">P2SH</p><p class="stat-value">1,147,926</p><p class="stat-sub">15.9% 佔暴露總額</p></div><div class="stat"><p class="eyebrow">P2WSH</p><p class="stat-value">796,412</p><p class="stat-sub">11.0% 佔暴露總額</p></div><div class="stat"><p class="eyebrow">P2TR</p><p class="stat-value">216,089</p><p class="stat-sub">3.0% 佔暴露總額</p></div></div>
+      <p class="fine">資料來源：ChainQuery 量子暴露資料集。數字為估算值，並非即時帳本統計。</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">公鑰變公開的三種途徑</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>鏈上</h3>
+        <p>公鑰被永久寫進區塊鏈。P2PK、P2MS 與 P2TR 從建立當下就是如此；雜湊式地址則要到第一次花費時才會如此，公鑰在那時落進 scriptSig 或 witness。</p>
+        <p class="fine">這就是「先收集、後解密」的情況：今天蒐集，等硬體到位再求解。</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>在 mempool 中</h3>
+        <p>花費 UTXO 必須廣播公鑰。攻擊者得在交易被打包進區塊之前推導出私鑰——大約一個區塊，約十分鐘。</p>
+        <p class="fine">一旦交易確認，且假設地址沒有被重複使用，這把公鑰就不再守護任何未花費的幣。</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>鏈下</h3>
+        <p>用私鑰簽署訊息並公開簽章——personal_sign、EIP-712、共享的 PSBT——洩漏的程度與實際花費完全相同。</p>
+        <p class="fine">本檢查工具偵測不到這種情況，因此任何「未暴露」的結果都只是下限。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">判定是怎麼算出來的</h2>
+    <p class="section-sub">地址會有量子風險，原因只有一個：它的公鑰已經公開。金額多寡、持有多久、地址新舊都不影響。因此每一次檢查都只回答一個問題——公鑰現在在哪裡。</p>
+
+    <h3 class="sub-title">依地址類型區分的風險</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>類型</th>
+            <th>公鑰何時公開</th>
+            <th>判定依據</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">Pay-to-Public-Key（直接付給公鑰）</span></th><td>輸出建立時</td><td>公鑰明文寫在 ScriptPubKey 中</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">Pay-to-Multi-Sig（裸多簽）</span></th><td>輸出建立時</td><td>N 把公鑰全部明文列出</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR</span><span class="t-full">Pay-to-Taproot（付給 Taproot）</span></th><td>地址建立時</td><td>地址就是 x-only 公鑰</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH</span><span class="t-full">Pay-to-Public-Key-Hash（付給公鑰雜湊）</span></th><td>第一次花費之後</td><td>公鑰落進 scriptSig</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH</span><span class="t-full">Pay-to-Witness-Public-Key-Hash（付給 witness 公鑰雜湊）</span></th><td>第一次花費之後</td><td>公鑰落進 witness</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH</span><span class="t-full">Pay-to-Script-Hash（付給腳本雜湊）</span></th><td>腳本被揭露時</td><td>redeem script 中含有公鑰</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">Pay-to-Witness-Script-Hash（付給 witness script 雜湊）</span></th><td>腳本被揭露時</td><td>witness script 中含有公鑰</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">外部擁有帳戶（Externally Owned Account）</span></th><td>第一筆轉出交易之後</td><td>地址是 keccak256(公鑰)[12:]</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">合約</span><span class="t-full">智慧合約帳戶</span></th><td>不適用</td><td>不存在私鑰</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">Solana 帳戶</span><span class="t-full">Ed25519 金鑰對帳戶</span></th><td>帳戶建立時</td><td>地址就是 Ed25519 公鑰</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">Program Derived Address（程式衍生地址）</span></th><td>不適用</td><td>在曲線外，不存在金鑰</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">資料來源與限制</h3>
+    <ul class="bullets">
+      <li><b>Bitcoin</b>——地址解碼在本機執行（bech32、bech32m、base58check）。餘額與花費紀錄來自行 mempool.space 的 Esplora 介面；已花費輸出的筆數只要大於零，就代表公鑰已在鏈上。</li>
+      <li><b>Ethereum</b>——公開的 JSON-RPC。nonce 大於零代表該帳戶簽署過交易，公鑰因此可被還原。eth_getCode 用來區分 EOA、EIP-7702 委派與合約。</li>
+      <li><b>Solana</b>——在本機執行 Ed25519 點解壓縮，判斷地址是否落在曲線上；餘額與 SPL 持倉來自公開 JSON-RPC。</li>
+      <li><b>限制</b>——這只是下限。鏈下的簽章洩漏無法偵測。歷史紀錄最多回溯 250 筆交易，因此較舊的地址所回報的首次揭露時間也只是下限。mempool 狀態取決於節點的即時視野。</li>
+    </ul>
+
+    <h3 class="sub-title">你可以做的事</h3>
+    <ul class="bullets">
+      <li>讓錢包軟體保持更新。</li>
+      <li>單簽使用 P2WPKH，多簽使用 P2WSH。避免把長期資金放在 Taproot。</li>
+      <li>絕不重複使用地址或腳本雜湊——這是目前唯一真正有效的保護。</li>
+      <li>不要用守護長期資產的私鑰簽署訊息。</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>「未暴露」的結果，只代表公鑰尚未出現在鏈上，並不構成安全保證。量子電腦的時間表難以預測；本站內容不構成投資或法律建議。</p>
+  <p class="fine">
+    <a href="https://github.com/btcqradar/btcqradar.github.io" target="_blank" rel="noopener">MIT 授權 · 開源</a>
+    — 暴露模型參考 ChainQuery 的量子暴露報告，以及 BIP-361 中的公鑰列舉。
+  </p>
+</footer>
+
+<script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

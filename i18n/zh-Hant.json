@@ -1,0 +1,307 @@
+{
+  "lang": "zh-Hant",
+  "htmlLang": "zh-Hant",
+  "dir": "ltr",
+  "path": "zh-hant/",
+  "name": "繁體中文",
+  "brand": "BTC 量子風險檢查",
+  "meta": {
+    "title": "BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？",
+    "description": "檢查 Bitcoin、Ethereum 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。"
+  },
+  "nav": {
+    "check": "檢查",
+    "dashboard": "Bitcoin 暴露狀況",
+    "method": "運作原理",
+    "source": "原始碼"
+  },
+  "hero": {
+    "note": "所有檢查都在你的瀏覽器中執行，地址不會被記錄。",
+    "tagline": "檢查您的地址是否暴露於量子運算的風險之下。"
+  },
+  "tool": {
+    "eyebrow": "地址檢查",
+    "hint": "每行一個地址，或以逗號分隔",
+    "placeholder": "bc1q...\n0x...\n9WzDX...",
+    "submit": "檢查暴露狀況",
+    "example": "載入範例",
+    "clear": "清除",
+    "import": "匯入 CSV",
+    "export": "匯出 CSV",
+    "share": "複製分享連結",
+    "progress": "正在查詢公開節點…",
+    "unrecognized": "無法辨識的地址：不是有效的 Bitcoin、Ethereum 或 Solana 地址。"
+  },
+  "status": {
+    "safe": {
+      "label": "未暴露",
+      "tone": "公鑰仍藏在雜湊之後"
+    },
+    "mempool": {
+      "label": "mempool 視窗",
+      "tone": "公鑰正在廣播——約十分鐘"
+    },
+    "exposed": {
+      "label": "已暴露",
+      "tone": "公鑰已永久上鏈"
+    },
+    "always": {
+      "label": "設計上即暴露",
+      "tone": "自建立起就是公開的；是否重複使用已無影響"
+    },
+    "na": {
+      "label": "不適用",
+      "tone": "沒有可重建的私鑰"
+    },
+    "empty": {
+      "label": "空帳",
+      "tone": "從未收到資金"
+    },
+    "error": {
+      "label": "查詢失敗",
+      "tone": ""
+    }
+  },
+  "result": {
+    "value_label": "目前處於風險",
+    "created": "首次收到資金",
+    "revealed": "公鑰已公開",
+    "since_creation": "自建立起",
+    "keep": "繼續保持",
+    "act": "該怎麼做",
+    "shown": "顯示",
+    "of": "/",
+    "addresses": "個地址",
+    "at_risk": "個處於風險"
+  },
+  "dash": {
+    "title": "Bitcoin 量子暴露狀況",
+    "sub": "有多少 BTC 位於公鑰已在鏈上公開的地址上。",
+    "total_eyebrow": "處於風險的 BTC",
+    "composition": "依腳本類型分佈",
+    "unexposed": "未暴露",
+    "always_kind": "建立時即暴露",
+    "reuse_kind": "重複使用後暴露",
+    "pct": "佔流通供給量",
+    "snapshot": "快照",
+    "weekly": "週增減",
+    "of_exposure": "佔暴露總額",
+    "source": "資料來源：ChainQuery 量子暴露資料集。數字為估算值，並非即時帳本統計。"
+  },
+  "column": {
+    "status": "狀態",
+    "address": "地址",
+    "chain": "鏈／類型",
+    "value": "風險金額",
+    "age": "已暴露時間"
+  },
+  "types": {
+    "p2pk": {
+      "name": "P2PK",
+      "full": "Pay-to-Public-Key（直接付給公鑰）",
+      "headline": "公鑰直接寫在鎖定腳本裡",
+      "why": "P2PK 沒有地址格式。完整的公鑰就放在輸出的 ScriptPubKey 中，所以幣一送到，公鑰就已經是公開的。整個過程沒有任何雜湊層。",
+      "action": "把幣轉到全新的 P2WPKH 地址。舊輸出無法事後改造，只能棄用。"
+    },
+    "p2ms": {
+      "name": "P2MS",
+      "full": "Pay-to-Multi-Sig（裸多簽）",
+      "headline": "群組裡的每一把公鑰都看得見",
+      "why": "裸多簽腳本會把每一把公鑰列在 ScriptPubKey 中。只要還原其中任何一把，就足以偽造出能通過驗證的簽章。",
+      "action": "改用全新產生的金鑰，遷移到 P2WSH 多簽。"
+    },
+    "p2pkh": {
+      "name": "P2PKH",
+      "full": "Pay-to-Public-Key-Hash（付給公鑰雜湊）",
+      "headline": "有雜湊保護——但只到第一次花費為止",
+      "why": "地址是公鑰的 HASH160。在尚未花費之前，公鑰保持隱藏。這個地址一旦花費過一次，公鑰就會永久留在 scriptSig 裡，之後再送進來的每一筆幣都失去這層保護。",
+      "action": "停止在此地址收款。把餘額掃到從未使用過的地址。"
+    },
+    "p2wpkh": {
+      "name": "P2WPKH",
+      "full": "Pay-to-Witness-Public-Key-Hash（付給 witness 公鑰雜湊）",
+      "headline": "同樣的雜湊保護，公鑰改從 witness 洩漏",
+      "why": "保護方式與 P2PKH 完全相同，差別只在花費時公鑰出現在 witness 欄位，而不是 scriptSig。只要這個地址曾被重複使用，就該把公鑰視為已經公開。",
+      "action": "停止重複使用。新的付款應導向全新的 P2WPKH 地址——這是單簽的正確選擇。"
+    },
+    "p2sh": {
+      "name": "P2SH",
+      "full": "Pay-to-Script-Hash（付給腳本雜湊）",
+      "headline": "花費時會揭露 redeem script",
+      "why": "一次花費會揭露整份 redeem script，包括其中所有的公鑰。多簽與單鑰 CHECKSIG 的腳本都會洩漏；純時間鎖或純雜湊鎖的腳本未必會，但這類用法今日已很罕見。",
+      "action": "遷移到 P2WSH。若是多簽，請把每一把組成金鑰都當成已暴露。"
+    },
+    "p2wsh": {
+      "name": "P2WSH",
+      "full": "Pay-to-Witness-Script-Hash（付給 witness script 雜湊）",
+      "headline": "花費時會揭露 witness script",
+      "why": "與 P2SH 相同，腳本在花費時就會公開。多簽中的每一把公鑰都會被揭露——而且只要其中任何一把曾簽署過並公開的鏈下訊息，攻擊者就能把它與腳本雜湊對應起來。",
+      "action": "遷移到重新建構的 P2WSH 腳本，並輪替所有組成金鑰。"
+    },
+    "p2tr": {
+      "name": "P2TR",
+      "full": "Pay-to-Taproot（付給 Taproot）",
+      "headline": "地址本身就是公鑰",
+      "why": "BIP-341 直接把經過 tweak 的 32 位元組 x-only 公鑰當作地址。中間沒有雜湊層，因此光憑地址就能重建公鑰——不需要花費，也不需要任何交易。",
+      "action": "唯一的解法是不要把長期持有的資金放在 Taproot。改用 P2WPKH 或 P2WSH。"
+    },
+    "unknown_witness": {
+      "name": "未知的 witness 版本",
+      "full": "未知的 SegWit 版本",
+      "headline": "本檢查工具未涵蓋的 witness 版本",
+      "why": "這是未來或非標準的 witness 版本，無法判定其公鑰暴露模式。",
+      "action": "先確認地址的來源，再下結論。"
+    },
+    "testnet": {
+      "name": "測試網",
+      "full": "測試網／Regtest",
+      "headline": "不是主網地址",
+      "why": "這是測試網或 regtest 地址，主網資金不受影響。",
+      "action": "無需處理。"
+    },
+    "eoa": {
+      "name": "EOA",
+      "full": "外部擁有帳戶（Externally Owned Account）",
+      "headline": "地址是公鑰的雜湊——直到第一筆轉出交易",
+      "why": "Ethereum 地址是公鑰經 keccak256 計算後的最後 20 位元組。若帳戶從未發出交易，公鑰仍藏在這層雜湊之後。只要有一筆轉出交易，公鑰就會永久上鏈，因為任何人都能從簽章中還原它。",
+      "action": "這個帳戶無法再恢復安全。請建立新帳戶、移轉資產，並停用舊地址。"
+    },
+    "eoa_7702": {
+      "name": "EOA（EIP-7702）",
+      "full": "委派型外部擁有帳戶",
+      "headline": "已委派給合約，但金鑰仍可被破解",
+      "why": "此帳戶依 EIP-7702 把執行權委派給合約，但它仍然是 EOA——仍由一把 secp256k1 私鑰控制。委派並沒有帶來任何抗量子保護。",
+      "action": "當作一般 EOA 處理：移轉資產並停用該地址。"
+    },
+    "contract": {
+      "name": "合約",
+      "full": "智慧合約帳戶",
+      "headline": "沒有私鑰可偷——但控制權在別處",
+      "why": "合約帳戶沒有對應的私鑰，因此不是金鑰還原的直接目標。控制它的擁有者或簽署者通常是 EOA，風險於是轉移到他們身上。",
+      "action": "改為檢查控制此合約的 EOA，或該多簽的簽署者。"
+    },
+    "sol_eoa": {
+      "name": "Solana 帳戶",
+      "full": "Ed25519 金鑰對帳戶",
+      "headline": "地址就是公鑰",
+      "why": "Solana 地址是 32 位元組 Ed25519 公鑰的 base58 編碼。與 Bitcoin、Ethereum 不同，中間沒有雜湊層，所以帳戶一存在，公鑰就是公開的。",
+      "action": "Solana 上沒有緩衝期。唯一的選項是在威脅成真之前把價值移走。"
+    },
+    "sol_pda": {
+      "name": "PDA",
+      "full": "Program Derived Address（程式衍生地址）",
+      "headline": "落在曲線之外、沒有對應私鑰的地址",
+      "why": "PDA 刻意衍生自 Ed25519 曲線之外，因此不可能存在對應的私鑰。資金由程式邏輯管理，而不是由可被還原的金鑰控制。",
+      "action": "改為檢查該程式的升級權限與治理金鑰。"
+    },
+    "sol_token_account": {
+      "name": "代幣帳戶",
+      "full": "SPL 代幣帳戶（通常是 ATA）",
+      "headline": "地址是 PDA，但真正控制代幣的是一把金鑰",
+      "why": "SPL 代幣帳戶幾乎都是曲線外的 PDA，本身沒有金鑰。它的 owner 欄位指向一個普通的曲線內錢包——那才是持有餘額的金鑰。只看這個地址，會錯誤地得出「不適用」。",
+      "action": "改為檢查 owner 錢包，而不是代幣帳戶本身。"
+    }
+  },
+  "vectors": {
+    "title": "公鑰變公開的三種途徑",
+    "onchain": {
+      "title": "鏈上",
+      "body": "公鑰被永久寫進區塊鏈。P2PK、P2MS 與 P2TR 從建立當下就是如此；雜湊式地址則要到第一次花費時才會如此，公鑰在那時落進 scriptSig 或 witness。",
+      "note": "這就是「先收集、後解密」的情況：今天蒐集，等硬體到位再求解。"
+    },
+    "mempool": {
+      "title": "在 mempool 中",
+      "body": "花費 UTXO 必須廣播公鑰。攻擊者得在交易被打包進區塊之前推導出私鑰——大約一個區塊，約十分鐘。",
+      "note": "一旦交易確認，且假設地址沒有被重複使用，這把公鑰就不再守護任何未花費的幣。"
+    },
+    "offchain": {
+      "title": "鏈下",
+      "body": "用私鑰簽署訊息並公開簽章——personal_sign、EIP-712、共享的 PSBT——洩漏的程度與實際花費完全相同。",
+      "note": "本檢查工具偵測不到這種情況，因此任何「未暴露」的結果都只是下限。"
+    }
+  },
+  "method": {
+    "title": "判定是怎麼算出來的",
+    "intro": "地址會有量子風險，原因只有一個：它的公鑰已經公開。金額多寡、持有多久、地址新舊都不影響。因此每一次檢查都只回答一個問題——公鑰現在在哪裡。",
+    "table_title": "依地址類型區分的風險",
+    "col_type": "類型",
+    "col_when": "公鑰何時公開",
+    "col_how": "判定依據",
+    "rows": {
+      "p2pk": {
+        "when": "輸出建立時",
+        "how": "公鑰明文寫在 ScriptPubKey 中"
+      },
+      "p2ms": {
+        "when": "輸出建立時",
+        "how": "N 把公鑰全部明文列出"
+      },
+      "p2tr": {
+        "when": "地址建立時",
+        "how": "地址就是 x-only 公鑰"
+      },
+      "p2pkh": {
+        "when": "第一次花費之後",
+        "how": "公鑰落進 scriptSig"
+      },
+      "p2wpkh": {
+        "when": "第一次花費之後",
+        "how": "公鑰落進 witness"
+      },
+      "p2sh": {
+        "when": "腳本被揭露時",
+        "how": "redeem script 中含有公鑰"
+      },
+      "p2wsh": {
+        "when": "腳本被揭露時",
+        "how": "witness script 中含有公鑰"
+      },
+      "eoa": {
+        "when": "第一筆轉出交易之後",
+        "how": "地址是 keccak256(公鑰)[12:]"
+      },
+      "contract": {
+        "when": "不適用",
+        "how": "不存在私鑰"
+      },
+      "sol_eoa": {
+        "when": "帳戶建立時",
+        "how": "地址就是 Ed25519 公鑰"
+      },
+      "sol_pda": {
+        "when": "不適用",
+        "how": "在曲線外，不存在金鑰"
+      }
+    },
+    "data_title": "資料來源與限制",
+    "bullets": [
+      "<b>Bitcoin</b>——地址解碼在本機執行（bech32、bech32m、base58check）。餘額與花費紀錄來自行 mempool.space 的 Esplora 介面；已花費輸出的筆數只要大於零，就代表公鑰已在鏈上。",
+      "<b>Ethereum</b>——公開的 JSON-RPC。nonce 大於零代表該帳戶簽署過交易，公鑰因此可被還原。eth_getCode 用來區分 EOA、EIP-7702 委派與合約。",
+      "<b>Solana</b>——在本機執行 Ed25519 點解壓縮，判斷地址是否落在曲線上；餘額與 SPL 持倉來自公開 JSON-RPC。",
+      "<b>限制</b>——這只是下限。鏈下的簽章洩漏無法偵測。歷史紀錄最多回溯 250 筆交易，因此較舊的地址所回報的首次揭露時間也只是下限。mempool 狀態取決於節點的即時視野。"
+    ],
+    "todo_title": "你可以做的事",
+    "todo": [
+      "讓錢包軟體保持更新。",
+      "單簽使用 P2WPKH，多簽使用 P2WSH。避免把長期資金放在 Taproot。",
+      "絕不重複使用地址或腳本雜湊——這是目前唯一真正有效的保護。",
+      "不要用守護長期資產的私鑰簽署訊息。"
+    ]
+  },
+  "footer": {
+    "disclaimer": "「未暴露」的結果，只代表公鑰尚未出現在鏈上，並不構成安全保證。量子電腦的時間表難以預測；本站內容不構成投資或法律建議。",
+    "license": "MIT 授權 · 開源",
+    "credit": "暴露模型參考 ChainQuery 的量子暴露報告，以及 BIP-361 中的公鑰列舉。"
+  },
+  "labels": {
+    "btc": "Bitcoin",
+    "eth": "Ethereum",
+    "sol": "Solana",
+    "unknown": "未知",
+    "structural": "建立時即暴露",
+    "onchain": "鏈上暴露",
+    "mempool": "mempool 視窗",
+    "not_onchain": "公鑰從未公開",
+    "no_key": "沒有私鑰"
+  }
+}

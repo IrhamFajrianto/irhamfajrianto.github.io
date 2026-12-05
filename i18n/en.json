@@ -1,0 +1,307 @@
+{
+  "lang": "en",
+  "htmlLang": "en",
+  "dir": "ltr",
+  "path": "",
+  "name": "English",
+  "brand": "BTC Quantum Radar",
+  "meta": {
+    "title": "BTC Quantum Radar — Is your address exposed to quantum attack?",
+    "description": "Check whether a Bitcoin, Ethereum or Solana address has already revealed its public key on-chain, and is therefore exposed to a quantum attacker running Shor's algorithm."
+  },
+  "nav": {
+    "check": "Check",
+    "dashboard": "Bitcoin exposure",
+    "method": "How it works",
+    "source": "Source"
+  },
+  "hero": {
+    "note": "Every check runs in your browser. Addresses are not logged.",
+    "tagline": "Check whether your address is exposed to quantum risk."
+  },
+  "tool": {
+    "eyebrow": "Address check",
+    "hint": "One address per line, or separate with commas",
+    "placeholder": "bc1q...\n0x...\n9WzDX...",
+    "submit": "Check exposure",
+    "example": "Load examples",
+    "clear": "Clear",
+    "import": "Import CSV",
+    "export": "Export CSV",
+    "share": "Copy share link",
+    "progress": "Querying public nodes…",
+    "unrecognized": "Unrecognised address: not a valid Bitcoin, Ethereum or Solana address."
+  },
+  "status": {
+    "safe": {
+      "label": "Not exposed",
+      "tone": "public key is still behind the hash"
+    },
+    "mempool": {
+      "label": "Mempool window",
+      "tone": "public key is broadcast right now — about 10 minutes"
+    },
+    "exposed": {
+      "label": "Exposed",
+      "tone": "public key is permanently on-chain"
+    },
+    "always": {
+      "label": "Exposed by design",
+      "tone": "public from creation; reuse is irrelevant"
+    },
+    "na": {
+      "label": "Not applicable",
+      "tone": "no private key to reconstruct"
+    },
+    "empty": {
+      "label": "Empty",
+      "tone": "never received funds"
+    },
+    "error": {
+      "label": "Lookup failed",
+      "tone": ""
+    }
+  },
+  "result": {
+    "value_label": "Currently at risk",
+    "created": "First funds received",
+    "revealed": "Public key revealed",
+    "since_creation": "From creation",
+    "keep": "Keep doing",
+    "act": "What to do",
+    "shown": "Showing",
+    "of": "of",
+    "addresses": "addresses",
+    "at_risk": "at risk"
+  },
+  "dash": {
+    "title": "Bitcoin quantum exposure",
+    "sub": "How much BTC sits on addresses whose public key has already been published on-chain.",
+    "total_eyebrow": "BTC at risk",
+    "composition": "Composition by script type",
+    "unexposed": "Not exposed",
+    "always_kind": "Exposed at creation",
+    "reuse_kind": "Exposed on reuse",
+    "pct": "of circulating supply",
+    "snapshot": "Snapshot",
+    "weekly": "week-over-week",
+    "of_exposure": "of the exposed total",
+    "source": "Source: ChainQuery quantum-exposure dataset. Figures are an estimate, not a real-time ledger count."
+  },
+  "column": {
+    "status": "Status",
+    "address": "Address",
+    "chain": "Chain / type",
+    "value": "At risk",
+    "age": "Exposed for"
+  },
+  "types": {
+    "p2pk": {
+      "name": "P2PK",
+      "full": "Pay-to-Public-Key",
+      "headline": "The public key is written into the locking script",
+      "why": "P2PK has no address format. The full public key sits in the ScriptPubKey of the output, so it is public the moment the coins arrive. There is no hash layer at all.",
+      "action": "Move the coins to a fresh P2WPKH address. The old output cannot be retrofitted; it can only be abandoned."
+    },
+    "p2ms": {
+      "name": "P2MS",
+      "full": "Pay-to-Multi-Sig (bare)",
+      "headline": "Every key in the quorum is visible",
+      "why": "A bare multisig script lists each public key in the ScriptPubKey. Recovering any one of them is enough to forge a satisfying signature.",
+      "action": "Migrate to P2WSH multisig using freshly generated keys."
+    },
+    "p2pkh": {
+      "name": "P2PKH",
+      "full": "Pay-to-Public-Key-Hash",
+      "headline": "Hash-protected — but only until the first spend",
+      "why": "The address is HASH160 of the key. While unspent, the key stays hidden. The moment this address spends once, the key is permanently in the scriptSig, and every coin sent to it afterwards loses that protection.",
+      "action": "Stop receiving here. Sweep the balance to an address that has never been used."
+    },
+    "p2wpkh": {
+      "name": "P2WPKH",
+      "full": "Pay-to-Witness-Public-Key-Hash",
+      "headline": "Same hash protection, key leaks via the witness",
+      "why": "Identical protection to P2PKH, except the key appears in the witness field instead of the scriptSig when spent. If the address has ever been reused, treat the key as public.",
+      "action": "Stop reusing it. New payments should go to a fresh P2WPKH address — the right choice for single-sig."
+    },
+    "p2sh": {
+      "name": "P2SH",
+      "full": "Pay-to-Script-Hash",
+      "headline": "Spending reveals the redeem script",
+      "why": "A spend reveals the whole redeem script, including any public keys inside it. Multisig and single-key CHECKSIG scripts leak; pure timelock or pure hashlock scripts may not, but those are rare today.",
+      "action": "Migrate to P2WSH. In a multisig, treat every constituent key as already exposed."
+    },
+    "p2wsh": {
+      "name": "P2WSH",
+      "full": "Pay-to-Witness-Script-Hash",
+      "headline": "Spending reveals the witness script",
+      "why": "As with P2SH, the script becomes public on spend. Every key in a multisig is revealed — and if any one of those keys ever signed an off-chain message that was published, an attacker can match it to the script hash.",
+      "action": "Migrate to a freshly built P2WSH script and rotate every constituent key."
+    },
+    "p2tr": {
+      "name": "P2TR",
+      "full": "Pay-to-Taproot",
+      "headline": "The address is the public key",
+      "why": "BIP-341 uses the tweaked 32-byte x-only public key itself as the address. There is no hash layer, so the key can be reconstructed from the address alone — no spend and no transaction required.",
+      "action": "The only fix is not to hold long-term funds in Taproot. Move to P2WPKH or P2WSH."
+    },
+    "unknown_witness": {
+      "name": "Unknown witness version",
+      "full": "Unknown segwit version",
+      "headline": "A witness version this checker does not model",
+      "why": "This is a future or non-standard witness version. Its public-key exposure model cannot be determined.",
+      "action": "Confirm where the address came from before drawing conclusions."
+    },
+    "testnet": {
+      "name": "Testnet",
+      "full": "Testnet / Regtest",
+      "headline": "Not a mainnet address",
+      "why": "This is a testnet or regtest address. Mainnet funds are not affected.",
+      "action": "Nothing to do."
+    },
+    "eoa": {
+      "name": "EOA",
+      "full": "Externally Owned Account",
+      "headline": "An address is a hash of the key — until the first outgoing transaction",
+      "why": "An Ethereum address is the last 20 bytes of keccak256 of the public key. If the account has never sent a transaction, the key is still hidden behind that hash. One outgoing transaction puts it permanently on-chain, because anyone can recover it from the signature.",
+      "action": "This account cannot be made safe again. Create a new one, move the assets, and retire the old address."
+    },
+    "eoa_7702": {
+      "name": "EOA (EIP-7702)",
+      "full": "Delegated Externally Owned Account",
+      "headline": "Delegated to a contract, still a breakable key",
+      "why": "This account has delegated execution to a contract under EIP-7702, but it remains an EOA — a secp256k1 private key still controls it. Delegation adds no quantum protection.",
+      "action": "Treat it as an ordinary EOA: migrate the assets and retire the address."
+    },
+    "contract": {
+      "name": "Contract",
+      "full": "Smart Contract Account",
+      "headline": "No private key to steal — but control sits elsewhere",
+      "why": "A contract account has no corresponding private key, so it is not a direct target for key recovery. The owner or signers who control it are usually EOAs, and the risk moves to them.",
+      "action": "Check the EOA, or the signers of the multisig, that control this contract."
+    },
+    "sol_eoa": {
+      "name": "Solana account",
+      "full": "Ed25519 keypair account",
+      "headline": "The address is the public key",
+      "why": "A Solana address is the base58 encoding of a 32-byte Ed25519 public key. Unlike Bitcoin and Ethereum there is no hash layer, so the key is public from the second the account exists.",
+      "action": "There is no transition period on Solana. The only option is to move value before the threat becomes real."
+    },
+    "sol_pda": {
+      "name": "PDA",
+      "full": "Program Derived Address",
+      "headline": "An off-curve address with no private key",
+      "why": "A PDA is deliberately derived off the Ed25519 curve, so no private key can exist for it. Funds are governed by program logic, not by a key that can be recovered.",
+      "action": "Review the program's upgrade authority and governance keys instead."
+    },
+    "sol_token_account": {
+      "name": "Token account",
+      "full": "SPL token account (usually an ATA)",
+      "headline": "The address is a PDA, but a real key controls the tokens",
+      "why": "SPL token accounts are almost always off-curve PDAs with no key of their own. Their owner field points at an ordinary on-curve wallet — that is the key holding the balance. Judging this address alone would wrongly return 'not applicable'.",
+      "action": "Check the owner wallet instead of the token account itself."
+    }
+  },
+  "vectors": {
+    "title": "Three ways a key becomes public",
+    "onchain": {
+      "title": "On-chain",
+      "body": "The public key is written to the blockchain forever. P2PK, P2MS and P2TR look like this from creation; hashed address types get there on their first spend, when the key lands in the scriptSig or the witness.",
+      "note": "This is the harvest-now, decrypt-later case: collect today, solve when the hardware arrives."
+    },
+    "mempool": {
+      "title": "In the mempool",
+      "body": "Spending a UTXO requires broadcasting the key. An attacker has to derive the private key before the transaction is mined — roughly one block, about ten minutes.",
+      "note": "Once confirmed, and assuming the address is not reused, that key no longer guards any unspent coins."
+    },
+    "offchain": {
+      "title": "Off-chain",
+      "body": "Signing a message with the private key and publishing the signature — personal_sign, EIP-712, a shared PSBT — exposes the key exactly as a spend would.",
+      "note": "This checker cannot detect it, so any 'not exposed' result is a lower bound."
+    }
+  },
+  "method": {
+    "title": "How the verdict is computed",
+    "intro": "An address is quantum-vulnerable for exactly one reason: its public key has become public. Amount, age and address novelty do not matter. So every check answers one question — where is the public key right now.",
+    "table_title": "Risk by address type",
+    "col_type": "Type",
+    "col_when": "Key becomes public",
+    "col_how": "Verdict criterion",
+    "rows": {
+      "p2pk": {
+        "when": "When the output is created",
+        "how": "Key is literal in the ScriptPubKey"
+      },
+      "p2ms": {
+        "when": "When the output is created",
+        "how": "All N keys are literal"
+      },
+      "p2tr": {
+        "when": "When the address is created",
+        "how": "Address is the x-only key"
+      },
+      "p2pkh": {
+        "when": "After the first spend",
+        "how": "Key lands in scriptSig"
+      },
+      "p2wpkh": {
+        "when": "After the first spend",
+        "how": "Key lands in the witness"
+      },
+      "p2sh": {
+        "when": "When the script is revealed",
+        "how": "Redeem script contains a key"
+      },
+      "p2wsh": {
+        "when": "When the script is revealed",
+        "how": "Witness script contains a key"
+      },
+      "eoa": {
+        "when": "After the first outgoing tx",
+        "how": "Address is keccak256(key)[12:]"
+      },
+      "contract": {
+        "when": "Not applicable",
+        "how": "No private key exists"
+      },
+      "sol_eoa": {
+        "when": "When the account is created",
+        "how": "Address is the Ed25519 key"
+      },
+      "sol_pda": {
+        "when": "Not applicable",
+        "how": "Off-curve, no key exists"
+      }
+    },
+    "data_title": "Data sources and limits",
+    "bullets": [
+      "<b>Bitcoin</b> — address decoding runs locally (bech32, bech32m, base58check). Balances and spend history come from mempool.space via Esplora; a positive spent output count means the key is on-chain.",
+      "<b>Ethereum</b> — public JSON-RPC. A nonce above zero means the account has signed, so the key is recoverable. eth_getCode separates EOAs, EIP-7702 delegations and contracts.",
+      "<b>Solana</b> — Ed25519 point decompression runs locally to test whether the address is on the curve; balances and SPL holdings come from public JSON-RPC.",
+      "<b>Limits</b> — this is a lower bound. Off-chain signature leaks cannot be seen. History walks are capped at 250 transactions, so older addresses report their first reveal as a lower bound. Mempool state depends on the node's real-time view."
+    ],
+    "todo_title": "What you can do",
+    "todo": [
+      "Keep wallet software up to date.",
+      "Use P2WPKH for single-sig and P2WSH for multisig. Avoid holding long-term funds in Taproot.",
+      "Never reuse an address or a script hash — it is the only protection that actually works today.",
+      "Do not sign messages with a private key that guards long-term holdings."
+    ]
+  },
+  "footer": {
+    "disclaimer": "A result of 'not exposed' means only that the public key has not appeared on-chain. It is not a security guarantee. Quantum timelines are unpredictable; nothing here is investment or legal advice.",
+    "license": "MIT licensed · open source",
+    "credit": "Exposure model informed by ChainQuery's quantum-exposure report and the public-key enumeration in BIP-361."
+  },
+  "labels": {
+    "btc": "Bitcoin",
+    "eth": "Ethereum",
+    "sol": "Solana",
+    "unknown": "Unknown",
+    "structural": "Exposed at creation",
+    "onchain": "On-chain exposure",
+    "mempool": "Mempool window",
+    "not_onchain": "Key never published",
+    "no_key": "No private key"
+  }
+}

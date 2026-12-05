@@ -1,0 +1,475 @@
+/**
+ * Page runtime — only two jobs:
+ *   1. run address checks when the user submits the form
+ *   2. render the results
+ *
+ * Everything else on the page (hero copy, dashboard, method, tables) is static
+ * HTML produced by scripts/build.mjs, so crawlers and no-JS readers see it.
+ */
+
+import { detectChain } from './core/address.js';
+import { RISK } from './core/explain.js';
+import { formatAge } from './core/result.js';
+import { renderNote } from './core/notes.js';
+import { DICT } from './i18n.generated.js';
+import { checkBtc } from './chains/btc.js';
+import { checkEth } from './chains/eth.js';
+import { checkSol } from './chains/sol.js';
+
+const CHECKERS = { btc: checkBtc, eth: checkEth, sol: checkSol };
+const CHAINS = { btc: 'Bitcoin', eth: 'Ethereum', sol: 'Solana' };
+
+const LANG = document.documentElement.lang || 'en';
+const T = DICT[LANG] || DICT.en;
+
+const PRICE_URL =
+  'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd';
+
+const EXAMPLES = [
+  'btc:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa',
+  'eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
+  'sol:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+];
+
+const CONCURRENCY = 4;
+
+const state = { results: [], prices: null, running: false };
+
+/* ------------------------------------------------------------------ *
+ * Helpers
+ * ------------------------------------------------------------------ */
+
+const $ = (sel) => document.querySelector(sel);
+
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const short = (a) => (a.length <= 22 ? a : `${a.slice(0, 12)}…${a.slice(-8)}`);
+
+const statusOf = (r) => T.status[r.status] || T.status.error;
+
+const exposedLike = (r) =>
+  r.status === RISK.EXPOSED || r.status === RISK.ALWAYS || r.status === RISK.MEMPOOL;
+
+function fmtAmount(n, unit) {
+  if (n == null || Number.isNaN(n)) return '—';
+  if (n === 0) return `0 ${unit}`;
+  const digits = unit === 'BTC' ? 8 : unit === 'ETH' ? 6 : 4;
+  return `${n.toLocaleString('en-US', { maximumFractionDigits: digits })} ${unit}`;
+}
+
+function fmtUsd(n, unit) {
+  const price = state.prices?.[unit];
+  if (n == null || !price) return '';
+  const usd = n * price;
+  if (usd < 0.01) return '';
+  const digits = usd >= 1000 ? 0 : 2;
+  return `≈ $${usd.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits })}`;
+}
+
+function chainLabel(r) {
+  return T.labels[r.chain] || CHAINS[r.chain] || T.labels.unknown;
+}
+
+function typeOf(r) {
+  return T.types[r.type] || { name: r.type, full: '', headline: '', why: '', action: '' };
+}
+
+function noteText(note) {
+  return renderNote(note, LANG);
+}
+
+async function pool(items, limit, worker) {
+  const out = new Array(items.length);
+  let cursor = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    for (;;) {
+      const i = cursor++;
+      if (i >= items.length) return;
+      out[i] = await worker(items[i], i);
+    }
+  });
+  await Promise.all(runners);
+  return out;
+}
+
+/* ------------------------------------------------------------------ *
+ * Input
+ * ------------------------------------------------------------------ */
+
+/** Accepts newline- or comma-separated input, with an optional `chain:` prefix. */
+function parseInput(text) {
+  const entries = [];
+  const seen = new Set();
+
+  const push = (chainHint, address) => {
+    const addr = address.trim();
+    if (!addr) return;
+    const chain = chainHint || detectChain(addr);
+    const key = `${chain || ''}:${addr}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    entries.push({ chain, address: addr });
+  };
+
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.split('#')[0].trim();
+    if (!line) continue;
+
+    const m = line.match(/^(btc|bitcoin|eth|ethereum|sol|solana)\s*[:,]\s*(\S+)$/i);
+    if (m) {
+      const k = m[1].toLowerCase();
+      push(k.startsWith('b') ? 'btc' : k.startsWith('e') ? 'eth' : 'sol', m[2]);
+      continue;
+    }
+
+    for (const part of line.split(',')) push(null, part);
+  }
+
+  return entries;
+}
+
+/* ------------------------------------------------------------------ *
+ * Run
+ * ------------------------------------------------------------------ */
+
+async function run(entries) {
+  if (state.running) return;
+  state.running = true;
+  setBusy(true);
+
+  const results = await pool(entries, CONCURRENCY, async (entry) => {
+    const checker = CHECKERS[entry.chain];
+    if (!checker) {
+      return {
+        chain: entry.chain,
+        address: entry.address,
+        type: 'unknown',
+        status: RISK.ERROR,
+        valueAtRisk: null,
+        valueUnit: '',
+        error: T.tool.unrecognized,
+        notes: [],
+      };
+    }
+    try {
+      const r = await checker(entry.address);
+      r.chain = entry.chain;
+      return r;
+    } catch (err) {
+      return {
+        chain: entry.chain,
+        address: entry.address,
+        type: 'unknown',
+        status: RISK.ERROR,
+        valueAtRisk: null,
+        valueUnit: '',
+        error: err?.message || String(err),
+        notes: [],
+      };
+    }
+  });
+
+  state.results = results;
+  state.running = false;
+  setBusy(false);
+  render();
+}
+
+function setBusy(busy) {
+  const btn = $('#check-btn');
+  if (btn) {
+    btn.disabled = busy;
+    btn.textContent = busy ? '…' : btn.dataset.label;
+  }
+  const p = $('#progress');
+  if (p) p.hidden = !busy;
+}
+
+/* ------------------------------------------------------------------ *
+ * Render
+ * ------------------------------------------------------------------ */
+
+function render() {
+  const out = $('#results');
+  if (!out) return;
+
+  if (!state.results.length) {
+    out.innerHTML = '';
+    return;
+  }
+
+  out.className = state.results.length === 1 ? 'results single' : 'results batch';
+  out.innerHTML =
+    state.results.length === 1 ? cardHtml(state.results[0]) : tableHtml(state.results);
+}
+
+function badges(r) {
+  const list = [];
+  if (r.structural) list.push(T.labels.structural);
+  if (r.onChain && !r.structural) list.push(T.labels.onchain);
+  if (r.inMempool) list.push(T.labels.mempool);
+  if (!list.length) {
+    if (r.status === RISK.NA) list.push(T.labels.no_key);
+    else list.push(T.labels.not_onchain);
+  }
+  return list.map((b) => `<span class="tag">${esc(b)}</span>`).join('');
+}
+
+function timeline(r) {
+  const now = Math.floor(Date.now() / 1000);
+  const rows = [];
+
+  if (r.createdTime) {
+    rows.push(
+      `<div class="tl-row"><span>${esc(T.result.created)}</span><b>#${r.createdHeight ?? '—'}</b><i>${new Date(r.createdTime * 1000).toISOString().slice(0, 10)}</i></div>`,
+    );
+  }
+  if (r.revealTime) {
+    rows.push(
+      `<div class="tl-row"><span>${esc(T.result.revealed)}</span><b>#${r.revealHeight ?? '—'}</b><i>${new Date(r.revealTime * 1000).toISOString().slice(0, 10)} · ${formatAge(now - r.revealTime)}</i></div>`,
+    );
+  } else if (r.structural) {
+    const age = r.createdTime ? now - r.createdTime : null;
+    rows.push(
+      `<div class="tl-row"><span>${esc(T.result.revealed)}</span><b>${esc(T.result.since_creation)}</b><i>${age ? formatAge(age) : ''}</i></div>`,
+    );
+  }
+
+  return rows.length ? `<div class="timeline">${rows.join('')}</div>` : '';
+}
+
+function notes(r) {
+  const items = (r.notes || []).map(noteText);
+  if (r.error) items.unshift(r.error);
+  if (!items.length) return '';
+  return `<ul class="res-notes">${items.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
+}
+
+function cardHtml(r) {
+  const st = statusOf(r);
+  const type = typeOf(r);
+  const usd = fmtUsd(r.valueAtRisk, r.valueUnit);
+  const showAction = exposedLike(r) || r.status === RISK.NA;
+  const actionLabel = r.status === RISK.SAFE ? T.result.keep : T.result.act;
+
+  return `<article class="result-card">
+    <div class="result-head">
+      <span class="status-pill pill-${st.cls || r.status}">${esc(st.label)}</span><span class="status-tone">${esc(st.tone)}</span>
+      <div class="result-addr">
+        <code>${esc(r.address)}</code>
+        <button class="copy-btn" type="button" data-copy="${esc(r.address)}">⧉</button>
+      </div>
+      <div class="result-meta">${esc(chainLabel(r))} · ${esc(type.name)}${type.full ? ` — ${esc(type.full)}` : ''}</div>
+    </div>
+
+    <div class="result-body">
+      <div>
+        <p class="value-label">${esc(T.result.value_label)}</p>
+        <p class="value-big">${fmtAmount(r.valueAtRisk, r.valueUnit)}</p>
+        <p class="value-usd">${usd || '&nbsp;'}</p>
+        <div class="tags">${badges(r)}</div>
+      </div>
+
+      <div class="why">
+        <h3>${esc(type.headline)}</h3>
+        <p>${esc(type.why)}</p>
+        ${timeline(r)}
+        ${r.status === RISK.SAFE || showAction ? `<p class="action"><b>${esc(actionLabel)}</b>${esc(type.action)}</p>` : ''}
+      </div>
+    </div>
+
+    ${notes(r)}
+  </article>`;
+}
+
+function tableHtml(results) {
+  const rows = results
+    .map((r) => {
+      const st = statusOf(r);
+      const type = typeOf(r);
+      const now = Math.floor(Date.now() / 1000);
+      const age = r.revealTime ? formatAge(now - r.revealTime) : '—';
+      const usd = fmtUsd(r.valueAtRisk, r.valueUnit);
+      const value = r.error
+        ? `<span class="dim">${esc(r.error)}</span>`
+        : `${fmtAmount(r.valueAtRisk, r.valueUnit)}${usd ? ` <span class="dim">${esc(usd)}</span>` : ''}`;
+
+      return `<tr>
+        <td><span class="status-pill pill-${st.cls || r.status}">${esc(st.label)}</span></td>
+        <td><code title="${esc(r.address)}">${esc(short(r.address))}</code></td>
+        <td>${esc(chainLabel(r))}<span class="dim"> · ${esc(type.name)}</span></td>
+        <td class="cell-num">${value}</td>
+        <td class="dim">${esc(age)}</td>
+      </tr>`;
+    })
+    .join('');
+
+  return `<table class="table-grid">
+    <thead><tr>
+      <th>${esc(T.column.status)}</th>
+      <th>${esc(T.column.address)}</th>
+      <th>${esc(T.column.chain)}</th>
+      <th>${esc(T.column.value)}</th>
+      <th>${esc(T.column.age)}</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+/* ------------------------------------------------------------------ *
+ * CSV export
+ * ------------------------------------------------------------------ */
+
+function exportCsv() {
+  if (!state.results.length) return;
+  const head = ['chain', 'address', 'type', 'status', 'value_at_risk', 'unit', 'reveal_height', 'reveal_time'];
+  const lines = [head.join(',')];
+  for (const r of state.results) {
+    lines.push(
+      [
+        r.chain || '',
+        r.address,
+        r.type,
+        r.status,
+        r.valueAtRisk ?? '',
+        r.valueUnit,
+        r.revealHeight ?? '',
+        r.revealTime ? new Date(r.revealTime * 1000).toISOString() : '',
+      ]
+        .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+        .join(','),
+    );
+  }
+  const blob = new Blob([`﻿${lines.join('\n')}`], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `btc-quantum-radar-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ------------------------------------------------------------------ *
+ * Init
+ * ------------------------------------------------------------------ */
+
+/**
+ * The dashboard is baked at build time without a USD figure, so the build stays
+ * deterministic. Fill it in once the price lands.
+ */
+function fillHeadlineUsd() {
+  const el = document.querySelector('.headline-usd');
+  if (!el || !state.prices?.BTC) return;
+  const btc = Number(el.dataset.btc);
+  if (!btc) return;
+  el.textContent = `≈ $${((btc * state.prices.BTC) / 1e9).toFixed(1)}B · `;
+}
+
+async function loadPrices() {
+  try {
+    const res = await fetch(PRICE_URL);
+    if (!res.ok) return;
+    const p = await res.json();
+    state.prices = { BTC: p.bitcoin?.usd, ETH: p.ethereum?.usd, SOL: p.solana?.usd };
+    fillHeadlineUsd();
+    if (state.results.length) render();
+  } catch {
+    state.prices = null;
+  }
+}
+
+function initChrome() {
+  const root = document.documentElement;
+
+  $('#theme-toggle')?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      /* private mode */
+    }
+  });
+
+  const switcher = $('.lang-switch');
+  if (switcher) {
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target)) switcher.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') switcher.open = false;
+    });
+  }
+}
+
+function init() {
+  initChrome();
+
+  const form = $('#form');
+  const input = $('#input');
+  if (!form || !input) return;
+
+  const submit = $('#check-btn');
+  if (submit) submit.dataset.label = submit.textContent;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entries = parseInput(input.value);
+    if (!entries.length) {
+      input.focus();
+      return;
+    }
+    run(entries);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') form.requestSubmit();
+  });
+
+  $('#example')?.addEventListener('click', () => {
+    input.value = EXAMPLES.join('\n');
+    input.focus();
+  });
+
+  $('#clear')?.addEventListener('click', () => {
+    input.value = '';
+    state.results = [];
+    render();
+    input.focus();
+  });
+
+  $('#export')?.addEventListener('click', exportCsv);
+
+  $('#file')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const rows = text
+      .split(/\r?\n/)
+      .slice(1)
+      .map((l) => l.split(',')[0]?.replace(/^"|"$/g, '').trim())
+      .filter(Boolean);
+    input.value = rows.join('\n');
+  });
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.copy-btn');
+    if (!btn) return;
+    navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
+      const old = btn.textContent;
+      btn.textContent = '✓';
+      setTimeout(() => (btn.textContent = old), 1200);
+    });
+  });
+
+  // Deep link: #q=btc:addr%0Aeth:addr — also what a shared result URL carries.
+  const deep = new URLSearchParams(location.hash.slice(1)).get('q');
+  if (deep) {
+    input.value = deep;
+    const entries = parseInput(deep);
+    if (entries.length) run(entries);
+  }
+
+  loadPrices();
+}
+
+init();
