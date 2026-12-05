@@ -1,0 +1,14 @@
+{
+  "name": "btc-quantum-radar",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Check whether a Bitcoin, Ethereum or Solana address has exposed its public key on-chain and is therefore quantum-vulnerable.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

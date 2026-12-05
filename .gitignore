@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# reference capture of a third-party page — not part of the site
+q.html
+q_files/
