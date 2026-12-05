@@ -178,7 +178,8 @@ export const DICT = {
     "export": "导出 CSV",
     "progress": "正在查询公共节点……",
     "unrecognized": "无法识别的地址：不是有效的比特币、以太坊或索拉纳地址。",
-    "too_many": "一次最多检查 {n} 个地址。"
+    "too_many": "一次最多检查 {n} 个地址。",
+    "copy": "复制地址"
   },
   "age": {
     "now": "刚刚",

@@ -308,7 +308,7 @@ function cardHtml(r) {
       <span class="status-pill pill-${r.status}">${esc(st.label)}</span><span class="status-tone">${esc(st.tone)}</span>
       <div class="result-addr">
         <code>${esc(r.address)}</code>
-        <button class="copy-btn" type="button" data-copy="${esc(r.address)}">⧉</button>
+        <button class="copy-btn" type="button" data-copy="${esc(r.address)}" title="${esc(T.tool.copy)}" aria-label="${esc(T.tool.copy)}">⧉</button>
       </div>
       <div class="result-meta">${esc(chainLabel(r))} · ${esc(type.name)}${type.full ? ` — ${esc(type.full)}` : ''}</div>
     </div>
@@ -348,7 +348,7 @@ function tableHtml(results) {
 
       return `<tr>
         <td><span class="status-pill pill-${r.status}">${esc(st.label)}</span></td>
-        <td><code title="${esc(r.address)}">${esc(short(r.address))}</code></td>
+        <td class="cell-addr"><code title="${esc(r.address)}">${esc(short(r.address))}</code><button class="copy-btn" type="button" data-copy="${esc(r.address)}" title="${esc(T.tool.copy)}" aria-label="${esc(T.tool.copy)}">⧉</button></td>
         <td>${esc(chainLabel(r))}<span class="dim"> · ${esc(type.name)}</span></td>
         <td class="cell-num">${value}</td>
         <td class="dim">${esc(ageText)}</td>

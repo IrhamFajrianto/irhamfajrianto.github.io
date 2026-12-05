@@ -178,7 +178,8 @@ export const DICT = {
     "export": "匯出 CSV",
     "progress": "正在查詢公開節點…",
     "unrecognized": "無法辨識的地址：不是有效的 Bitcoin、Ethereum 或 Solana 地址。",
-    "too_many": "一次最多檢查 {n} 個地址。"
+    "too_many": "一次最多檢查 {n} 個地址。",
+    "copy": "複製地址"
   },
   "age": {
     "now": "剛剛",
