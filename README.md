@@ -4,7 +4,7 @@ Check whether a Bitcoin, Ethereum or Solana address has already revealed its pub
 
 Static site, no backend, no framework. Seven languages. Every page is real HTML, generated at build time.
 
-**Live:** https://btcqradar.github.io
+**Live:** https://btcqradar.com
 
 ---
 

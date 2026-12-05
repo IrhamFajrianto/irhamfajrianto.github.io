@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const I18N_DIR = join(ROOT, 'i18n');
 const TEMPLATE = join(ROOT, 'template.html');
 
-const SITE = 'https://btcqradar.github.io';
+const SITE = 'https://btcqradar.com';
 const SOURCE = 'https://chainquery.com/reports/data/quantum_exposure.json';
 
 /** Circulating supply the exposure share is computed against. */
